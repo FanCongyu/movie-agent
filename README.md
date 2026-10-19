@@ -2,6 +2,8 @@
 
 迭代一通过 Hadoop Streaming/YARN 完成清洗与五维质量评估；迭代二复用正式清洗产物，增加高分分类、用户聚类与画像降维。六种算法各自具有独立 Agent 工具，页面可查询实际预测、群体、二维图与实验对照。
 
+课程提交与验收概览见 [提交说明](提交说明.md)。
+
 实现和需求对应见 [迭代二说明](docs/iteration2.md)，接口见 [迭代二 API](docs/iteration2-api.md)。实际全量实验报告和可复核指标位于 `docs/iteration2-experiment.md` 与 `docs/iteration2-results.json`。
 
 ## 本地运行迭代二（Windows）
