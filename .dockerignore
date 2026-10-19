@@ -5,10 +5,15 @@ __pycache__
 .pytest_cache
 artifacts
 state
+.venv
+tmp
+final_submission
+*.pdf
 ml-1m
 __MACOSX
 frontend/node_modules
 frontend/dist
+backend/static
 docs
 tests
 *.md

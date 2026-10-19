@@ -1,0 +1,1527 @@
+{
+  "run_id": "ae732932-110f-4848-99dd-c14fd0b476ee",
+  "schema_version": "analysis-report-v1",
+  "generated_at": "2026-10-19T11:59:49.518484+00:00",
+  "source_id": "packaged-iteration1",
+  "source_task_id": "29df4952-2332-48ad-8cee-e459531f824c",
+  "versions": {
+    "data_version": "raw-46bfa0020d750da3",
+    "clean_version": "clean-d801478378aa4b26",
+    "feature_version": "temporal-six-features-v1",
+    "profile_version": "train-genre-profile-v1",
+    "t1": 975693789,
+    "t2": 977984495,
+    "rule_version": "clean-rules-v1.0.0",
+    "scoring_version": "scoring-v1.0.0"
+  },
+  "config": {
+    "n_clusters": 5,
+    "eps": 2.0,
+    "min_samples": 10,
+    "min_history": 5,
+    "n_components": null,
+    "retention": 0.9,
+    "comparison_clusterer": "kmeans"
+  },
+  "dependencies": {
+    "python": "3.13.14",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit_learn": "1.7.2",
+    "joblib": "1.5.2"
+  },
+  "code_sha256": {
+    "algorithms.py": "6febd9cf7d884122420ad79fdb50ab6f56931774d7a3cb6fb281f905899c7874",
+    "cli.py": "e524aee5b1159f61cdba9282297341de6450dfe17e787c64d81bade6aa4a08c3",
+    "data.py": "51b81fbf6d3d2b3b2a921385d0114bf5143d11e8e06c3e108af892fd30e778cb",
+    "features.py": "4f4896561cb3f422ce8642c3bd02bf08bcf849305f052874fb96231fdb713bb2",
+    "routes.py": "987e6140d3adec8a19aa66916195a68ea8014f0f5ed100c10bc103f460878469",
+    "schemas.py": "b3101d8509ad20d1a606578a152644a6bc567fb55a2ab7ab8c978b3abc6713f8",
+    "service.py": "d077f0a7e7c0299d1659638ac26c2979d450fbfda7dbcae23ebb920a14838165",
+    "storage.py": "d62ab35c0327e259e58ed6531665bc160b3590059762b527327130829b18232e",
+    "training.py": "6b9c414ccd6ba7decab15e76d0f680fb12c38dbf52146fc2642ae219e1fa728e",
+    "variants.py": "8e83753a14a72fe997e2429b78b5496ef9c056c393dcdf7ad5a2bfaa78257719",
+    "__init__.py": "8171ac384b171c893408b2453b247d4dd36151a313fdbcdde1f4b02385c8cdcf"
+  },
+  "source_execution": {
+    "engine": "Hadoop Streaming on YARN",
+    "verified_hadoop": true,
+    "applications": [
+      "application_1790768647830_0002",
+      "application_1790768647830_0003",
+      "application_1790768647830_0004"
+    ],
+    "hdfs_root": "/movielens/tasks/29df4952-2332-48ad-8cee-e459531f824c"
+  },
+  "execution": {
+    "engine": "scikit-learn CPU",
+    "threads": 1,
+    "seed": 42,
+    "total_seconds": 282.5219145999981
+  },
+  "metric_definitions": {
+    "primary": [
+      "f1",
+      "roc_auc"
+    ],
+    "pr_auc": "辅助指标采用 Average Precision（AP），不是梯形积分；不用于本轮选择",
+    "confusion_matrix": "[[TN,FP],[FN,TP]]",
+    "probability": "未经校准的高分概率估计"
+  },
+  "time_split": {
+    "t1": 975693789,
+    "t2": 977984495,
+    "t1_utc": "2000-12-01T18:03:09+00:00",
+    "t2_utc": "2000-12-28T06:21:35+00:00",
+    "counts": {
+      "train": 767867,
+      "validation": 95983,
+      "test": 95984
+    }
+  },
+  "feature_names": [
+    "Gender_F",
+    "Gender_M",
+    "Occupation_0",
+    "Occupation_1",
+    "Occupation_10",
+    "Occupation_11",
+    "Occupation_12",
+    "Occupation_13",
+    "Occupation_14",
+    "Occupation_15",
+    "Occupation_16",
+    "Occupation_17",
+    "Occupation_18",
+    "Occupation_19",
+    "Occupation_2",
+    "Occupation_20",
+    "Occupation_3",
+    "Occupation_4",
+    "Occupation_5",
+    "Occupation_6",
+    "Occupation_7",
+    "Occupation_8",
+    "Occupation_9",
+    "Genre=Action",
+    "Genre=Adventure",
+    "Genre=Animation",
+    "Genre=Children's",
+    "Genre=Comedy",
+    "Genre=Crime",
+    "Genre=Documentary",
+    "Genre=Drama",
+    "Genre=Fantasy",
+    "Genre=Film-Noir",
+    "Genre=Horror",
+    "Genre=Musical",
+    "Genre=Mystery",
+    "Genre=Romance",
+    "Genre=Sci-Fi",
+    "Genre=Thriller",
+    "Genre=War",
+    "Genre=Western",
+    "user_prior_mean",
+    "movie_prior_mean",
+    "movie_prior_count"
+  ],
+  "semantic_feature_count": 6,
+  "classification": {
+    "logistic_regression": {
+      "algorithm": "logistic_regression",
+      "params": {
+        "C": 0.1,
+        "solver": "lbfgs",
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "trials": [
+        {
+          "params": {
+            "C": 0.1,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7482963319548345,
+          "converged": true
+        },
+        {
+          "params": {
+            "C": 1.0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7482944780713472,
+          "converged": true
+        },
+        {
+          "params": {
+            "C": 10.0,
+            "solver": "lbfgs",
+            "max_iter": 1000,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7482943660918078,
+          "converged": true
+        }
+      ],
+      "threshold": 0.4,
+      "selection": "验证集 ROC-AUC 最大；并列取网格首项；锁定后验证 F1 选择阈值，并列取较大阈值",
+      "validation": {
+        "f1": 0.7662644001765305,
+        "roc_auc": 0.7482963319548345,
+        "pr_auc": 0.7811939184794412,
+        "precision": 0.6610823727122338,
+        "recall": 0.9112494570725351,
+        "confusion_matrix": [
+          [
+            14913,
+            25814
+          ],
+          [
+            4904,
+            50352
+          ]
+        ],
+        "samples": 95983,
+        "positive_rate": 0.5756852776012419,
+        "unavailable_reason": null
+      },
+      "fit_and_select_seconds": 5.7227302999999665,
+      "train": {
+        "f1": 0.7761255751307752,
+        "roc_auc": 0.7654667206245434,
+        "pr_auc": 0.7992940529343769,
+        "precision": 0.6804494336336561,
+        "recall": 0.9031093162562285,
+        "confusion_matrix": [
+          [
+            134523,
+            188616
+          ],
+          [
+            43090,
+            401638
+          ]
+        ],
+        "samples": 767867,
+        "positive_rate": 0.5791732161949921,
+        "unavailable_reason": null
+      },
+      "validation_at_0_5": {
+        "f1": 0.7556725586059923,
+        "roc_auc": 0.7482963319548345,
+        "pr_auc": 0.7811939184794412,
+        "precision": 0.7020295346201028,
+        "recall": 0.8181916895902708,
+        "confusion_matrix": [
+          [
+            21538,
+            19189
+          ],
+          [
+            10046,
+            45210
+          ]
+        ],
+        "samples": 95983,
+        "positive_rate": 0.5756852776012419,
+        "unavailable_reason": null
+      },
+      "feature_matrix_bytes": 46806336,
+      "test_predict_seconds": 0.015165700002398808,
+      "test": {
+        "f1": 0.7513024533484891,
+        "roc_auc": 0.7531691937287093,
+        "pr_auc": 0.7622939302946411,
+        "precision": 0.6388814305659972,
+        "recall": 0.9117365315349836,
+        "confusion_matrix": [
+          [
+            16889,
+            26899
+          ],
+          [
+            4607,
+            47589
+          ]
+        ],
+        "samples": 95984,
+        "positive_rate": 0.5437989664944157,
+        "unavailable_reason": null
+      },
+      "test_at_0_5": {
+        "f1": 0.745088868101029,
+        "roc_auc": 0.7531691937287093,
+        "pr_auc": 0.7622939302946411,
+        "precision": 0.6799513089667384,
+        "recall": 0.824028661200092,
+        "confusion_matrix": [
+          [
+            23543,
+            20245
+          ],
+          [
+            9185,
+            43011
+          ]
+        ],
+        "samples": 95984,
+        "positive_rate": 0.5437989664944157,
+        "unavailable_reason": null
+      },
+      "test_groups": {
+        "cold_user": {
+          "f1": 0.7509662720208308,
+          "roc_auc": 0.7277190839683184,
+          "pr_auc": 0.7471276252980688,
+          "precision": 0.6369659741873145,
+          "recall": 0.9146679881070366,
+          "confusion_matrix": [
+            [
+              2654,
+              5260
+            ],
+            [
+              861,
+              9229
+            ]
+          ],
+          "samples": 18004,
+          "positive_rate": 0.5604310153299267,
+          "unavailable_reason": null
+        },
+        "warm_user": {
+          "f1": 0.7513833798540718,
+          "roc_auc": 0.75909508850836,
+          "pr_auc": 0.7660112784548636,
+          "precision": 0.6393439890664845,
+          "recall": 0.9110340569040042,
+          "confusion_matrix": [
+            [
+              14235,
+              21639
+            ],
+            [
+              3746,
+              38360
+            ]
+          ],
+          "samples": 77980,
+          "positive_rate": 0.5399589638368812,
+          "unavailable_reason": null
+        },
+        "cold_movie": {
+          "f1": 0.65625,
+          "roc_auc": 0.5849802371541503,
+          "pr_auc": 0.5357082743258775,
+          "precision": 0.5,
+          "recall": 0.9545454545454546,
+          "confusion_matrix": [
+            [
+              4,
+              42
+            ],
+            [
+              2,
+              42
+            ]
+          ],
+          "samples": 90,
+          "positive_rate": 0.4888888888888889,
+          "unavailable_reason": null
+        },
+        "warm_movie": {
+          "f1": 0.7513985903473561,
+          "roc_auc": 0.7532889013136329,
+          "pr_auc": 0.7624134054791749,
+          "precision": 0.6390382237514112,
+          "recall": 0.9117004141739531,
+          "confusion_matrix": [
+            [
+              16885,
+              26857
+            ],
+            [
+              4605,
+              47547
+            ]
+          ],
+          "samples": 95894,
+          "positive_rate": 0.5438505015955117,
+          "unavailable_reason": null
+        }
+      },
+      "top_features": [
+        {
+          "feature": "movie_prior_mean",
+          "value": 0.8432667043941037
+        },
+        {
+          "feature": "user_prior_mean",
+          "value": 0.6043016281388387
+        },
+        {
+          "feature": "Occupation_10",
+          "value": 0.24698526744395272
+        },
+        {
+          "feature": "Gender_F",
+          "value": 0.14887316671399292
+        },
+        {
+          "feature": "Genre=Film-Noir",
+          "value": 0.13785199865838896
+        },
+        {
+          "feature": "Gender_M",
+          "value": 0.13448025447845408
+        },
+        {
+          "feature": "Genre=Sci-Fi",
+          "value": -0.10220394067773252
+        },
+        {
+          "feature": "Genre=Documentary",
+          "value": 0.09969826494557055
+        },
+        {
+          "feature": "Occupation_14",
+          "value": 0.09940644287426728
+        },
+        {
+          "feature": "Genre=War",
+          "value": 0.09354344530401562
+        },
+        {
+          "feature": "Genre=Action",
+          "value": -0.08828024321534905
+        },
+        {
+          "feature": "Occupation_1",
+          "value": -0.08576035617927166
+        }
+      ],
+      "model_bytes": 1170,
+      "model_version": "logistic_regression-2325deb8beb31111"
+    },
+    "decision_tree": {
+      "algorithm": "decision_tree",
+      "params": {
+        "max_depth": 10,
+        "min_samples_leaf": 200,
+        "random_state": 42
+      },
+      "trials": [
+        {
+          "params": {
+            "max_depth": 6,
+            "min_samples_leaf": 200,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7433216086963581,
+          "converged": true
+        },
+        {
+          "params": {
+            "max_depth": 6,
+            "min_samples_leaf": 50,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7433216086963581,
+          "converged": true
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 200,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7444216459236894,
+          "converged": true
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 50,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7440640739246404,
+          "converged": true
+        },
+        {
+          "params": {
+            "max_depth": 14,
+            "min_samples_leaf": 200,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7398332471884809,
+          "converged": true
+        },
+        {
+          "params": {
+            "max_depth": 14,
+            "min_samples_leaf": 50,
+            "random_state": 42
+          },
+          "validation_roc_auc": 0.7352013381810922,
+          "converged": true
+        }
+      ],
+      "threshold": 0.31,
+      "selection": "验证集 ROC-AUC 最大；并列取网格首项；锁定后验证 F1 选择阈值，并列取较大阈值",
+      "validation": {
+        "f1": 0.763907614748813,
+        "roc_auc": 0.7444216459236894,
+        "pr_auc": 0.7749727743875167,
+        "precision": 0.6418193459416863,
+        "recall": 0.9433545678297379,
+        "confusion_matrix": [
+          [
+            11637,
+            29090
+          ],
+          [
+            3130,
+            52126
+          ]
+        ],
+        "samples": 95983,
+        "positive_rate": 0.5756852776012419,
+        "unavailable_reason": null
+      },
+      "fit_and_select_seconds": 233.4713348999976,
+      "train": {
+        "f1": 0.7749291988980473,
+        "roc_auc": 0.7716924375114997,
+        "pr_auc": 0.8058960096479437,
+        "precision": 0.6550843706562507,
+        "recall": 0.9484426435933874,
+        "confusion_matrix": [
+          [
+            101053,
+            222086
+          ],
+          [
+            22929,
+            421799
+          ]
+        ],
+        "samples": 767867,
+        "positive_rate": 0.5791732161949921,
+        "unavailable_reason": null
+      },
+      "validation_at_0_5": {
+        "f1": 0.739802377101062,
+        "roc_auc": 0.7444216459236894,
+        "pr_auc": 0.7749727743875167,
+        "precision": 0.7193141411378556,
+        "recall": 0.7614919646735197,
+        "confusion_matrix": [
+          [
+            24308,
+            16419
+          ],
+          [
+            13179,
+            42077
+          ]
+        ],
+        "samples": 95983,
+        "positive_rate": 0.5756852776012419,
+        "unavailable_reason": null
+      },
+      "feature_matrix_bytes": 46777384,
+      "test_predict_seconds": 0.017721100000926526,
+      "test": {
+        "f1": 0.7446832604806015,
+        "roc_auc": 0.748918354285727,
+        "pr_auc": 0.7580008684338738,
+        "precision": 0.614479897337503,
+        "recall": 0.9448999923365775,
+        "confusion_matrix": [
+          [
+            12845,
+            30943
+          ],
+          [
+            2876,
+            49320
+          ]
+        ],
+        "samples": 95984,
+        "positive_rate": 0.5437989664944157,
+        "unavailable_reason": null
+      },
+      "test_at_0_5": {
+        "f1": 0.7367583059123235,
+        "roc_auc": 0.748918354285727,
+        "pr_auc": 0.7580008684338738,
+        "precision": 0.6843367950571841,
+        "recall": 0.7978772319717986,
+        "confusion_matrix": [
+          [
+            24578,
+            19210
+          ],
+          [
+            10550,
+            41646
+          ]
+        ],
+        "samples": 95984,
+        "positive_rate": 0.5437989664944157,
+        "unavailable_reason": null
+      },
+      "test_groups": {
+        "cold_user": {
+          "f1": 0.7499705847746794,
+          "roc_auc": 0.7272051285711888,
+          "pr_auc": 0.742577500384425,
+          "precision": 0.620562082170442,
+          "recall": 0.947571853320119,
+          "confusion_matrix": [
+            [
+              2068,
+              5846
+            ],
+            [
+              529,
+              9561
+            ]
+          ],
+          "samples": 18004,
+          "positive_rate": 0.5604310153299267,
+          "unavailable_reason": null
+        },
+        "warm_user": {
+          "f1": 0.7434228978515734,
+          "roc_auc": 0.7559366946771413,
+          "pr_auc": 0.7621964692820706,
+          "precision": 0.6130350314542987,
+          "recall": 0.9442597254548045,
+          "confusion_matrix": [
+            [
+              10777,
+              25097
+            ],
+            [
+              2347,
+              39759
+            ]
+          ],
+          "samples": 77980,
+          "positive_rate": 0.5399589638368812,
+          "unavailable_reason": null
+        },
+        "cold_movie": {
+          "f1": 0.6717557251908397,
+          "roc_auc": 0.5681818181818182,
+          "pr_auc": 0.5365499289281925,
+          "precision": 0.5057471264367817,
+          "recall": 1.0,
+          "confusion_matrix": [
+            [
+              3,
+              43
+            ],
+            [
+              0,
+              44
+            ]
+          ],
+          "samples": 90,
+          "positive_rate": 0.4888888888888889,
+          "unavailable_reason": null
+        },
+        "warm_movie": {
+          "f1": 0.7447554561392903,
+          "roc_auc": 0.749037384735393,
+          "pr_auc": 0.7581342961696356,
+          "precision": 0.6145978846537618,
+          "recall": 0.9448535051388249,
+          "confusion_matrix": [
+            [
+              12842,
+              30900
+            ],
+            [
+              2876,
+              49276
+            ]
+          ],
+          "samples": 95894,
+          "positive_rate": 0.5438505015955117,
+          "unavailable_reason": null
+        }
+      },
+      "top_features": [
+        {
+          "feature": "movie_prior_mean",
+          "value": 0.6774855052697624
+        },
+        {
+          "feature": "user_prior_mean",
+          "value": 0.30390541732699405
+        },
+        {
+          "feature": "movie_prior_count",
+          "value": 0.011108069764257327
+        },
+        {
+          "feature": "Genre=Sci-Fi",
+          "value": 0.0006120533391090119
+        },
+        {
+          "feature": "Occupation_20",
+          "value": 0.0005607304827156387
+        },
+        {
+          "feature": "Gender_F",
+          "value": 0.0005604378939836321
+        },
+        {
+          "feature": "Occupation_17",
+          "value": 0.0005504951278828918
+        },
+        {
+          "feature": "Gender_M",
+          "value": 0.00048361742910701136
+        },
+        {
+          "feature": "Genre=Action",
+          "value": 0.00046162421612976767
+        },
+        {
+          "feature": "Occupation_2",
+          "value": 0.0004232233746137184
+        },
+        {
+          "feature": "Occupation_16",
+          "value": 0.0003959053766348177
+        },
+        {
+          "feature": "Occupation_7",
+          "value": 0.0003539730260005815
+        }
+      ],
+      "model_bytes": 49876,
+      "model_version": "decision_tree-653678e61a2bee77"
+    }
+  },
+  "clustering": {
+    "kmeans": {
+      "algorithm": "kmeans",
+      "params": {
+        "n_clusters": 5,
+        "n_init": 10,
+        "random_state": 42,
+        "max_iter": 300
+      },
+      "metrics": {
+        "clusters": 5,
+        "noise_count": 0,
+        "noise_rate": 0.0,
+        "silhouette": 0.12751040329568525,
+        "calinski_harabasz": 985.9156143662448,
+        "davies_bouldin": 2.0380810143397836,
+        "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+        "metric_sample_count": 2000,
+        "unavailable_reason": null
+      },
+      "fit_seconds": 8.381767000002583,
+      "input_bytes": 798152,
+      "groups": [
+        {
+          "cluster_id": 0,
+          "noise": false,
+          "users": 1392,
+          "summary": "Drama / Action / Comedy 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.8199559678684176
+            },
+            {
+              "genre": "Action",
+              "smoothed_mean": 3.735415236684118
+            },
+            {
+              "genre": "Comedy",
+              "smoothed_mean": 3.6704868888160913
+            }
+          ],
+          "mean_history_count": 96.47772988505747,
+          "representative_movies": [
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 754
+            },
+            {
+              "movie_id": 1196,
+              "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+              "training_ratings": 754
+            },
+            {
+              "movie_id": 1210,
+              "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+              "training_ratings": 705
+            },
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 653
+            },
+            {
+              "movie_id": 2571,
+              "title": "Matrix, The (1999)",
+              "training_ratings": 641
+            }
+          ]
+        },
+        {
+          "cluster_id": 1,
+          "noise": false,
+          "users": 459,
+          "summary": "Film-Noir / War / Drama 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Film-Noir",
+              "smoothed_mean": 3.136095258331565
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.1218192098918975
+            },
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.0881145389554145
+            }
+          ],
+          "mean_history_count": 234.67102396514161,
+          "representative_movies": [
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 258
+            },
+            {
+              "movie_id": 480,
+              "title": "Jurassic Park (1993)",
+              "training_ratings": 230
+            },
+            {
+              "movie_id": 1580,
+              "title": "Men in Black (1997)",
+              "training_ratings": 229
+            },
+            {
+              "movie_id": 589,
+              "title": "Terminator 2: Judgment Day (1991)",
+              "training_ratings": 217
+            },
+            {
+              "movie_id": 1210,
+              "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+              "training_ratings": 209
+            }
+          ]
+        },
+        {
+          "cluster_id": 2,
+          "noise": false,
+          "users": 879,
+          "summary": "Drama / War / Crime 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.7458267143626505
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.579283941834092
+            },
+            {
+              "genre": "Crime",
+              "smoothed_mean": 3.574171769762869
+            }
+          ],
+          "mean_history_count": 238.9419795221843,
+          "representative_movies": [
+            {
+              "movie_id": 608,
+              "title": "Fargo (1996)",
+              "training_ratings": 590
+            },
+            {
+              "movie_id": 1617,
+              "title": "L.A. Confidential (1997)",
+              "training_ratings": 589
+            },
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 575
+            },
+            {
+              "movie_id": 1196,
+              "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+              "training_ratings": 506
+            },
+            {
+              "movie_id": 593,
+              "title": "Silence of the Lambs, The (1991)",
+              "training_ratings": 495
+            }
+          ]
+        },
+        {
+          "cluster_id": 3,
+          "noise": false,
+          "users": 768,
+          "summary": "Drama / War / Comedy 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 4.082010915269579
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.9552564036393947
+            },
+            {
+              "genre": "Comedy",
+              "smoothed_mean": 3.93114496482505
+            }
+          ],
+          "mean_history_count": 260.6692708333333,
+          "representative_movies": [
+            {
+              "movie_id": 1196,
+              "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+              "training_ratings": 595
+            },
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 580
+            },
+            {
+              "movie_id": 1198,
+              "title": "Raiders of the Lost Ark (1981)",
+              "training_ratings": 516
+            },
+            {
+              "movie_id": 608,
+              "title": "Fargo (1996)",
+              "training_ratings": 515
+            },
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 513
+            }
+          ]
+        },
+        {
+          "cluster_id": 4,
+          "noise": false,
+          "users": 1753,
+          "summary": "Drama / Comedy / Thriller 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.5215072828066933
+            },
+            {
+              "genre": "Comedy",
+              "smoothed_mean": 3.3729867976528416
+            },
+            {
+              "genre": "Thriller",
+              "smoothed_mean": 3.291458352355724
+            }
+          ],
+          "mean_history_count": 65.94751853964632,
+          "representative_movies": [
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 816
+            },
+            {
+              "movie_id": 1210,
+              "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+              "training_ratings": 490
+            },
+            {
+              "movie_id": 480,
+              "title": "Jurassic Park (1993)",
+              "training_ratings": 481
+            },
+            {
+              "movie_id": 2028,
+              "title": "Saving Private Ryan (1998)",
+              "training_ratings": 458
+            },
+            {
+              "movie_id": 2997,
+              "title": "Being John Malkovich (1999)",
+              "training_ratings": 453
+            }
+          ]
+        }
+      ],
+      "model_version": "kmeans-154edd0dc26f1a85"
+    },
+    "dbscan": {
+      "algorithm": "dbscan",
+      "params": {
+        "eps": 2.0,
+        "min_samples": 10,
+        "metric": "euclidean",
+        "n_jobs": 1
+      },
+      "metrics": {
+        "clusters": 4,
+        "noise_count": 3630,
+        "noise_rate": 0.6912968958293658,
+        "silhouette": 0.198320983739477,
+        "calinski_harabasz": 62.97040565687274,
+        "davies_bouldin": 1.0940300820650997,
+        "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+        "metric_sample_count": 1621,
+        "unavailable_reason": null
+      },
+      "fit_seconds": 0.20086490000176127,
+      "input_bytes": 798152,
+      "groups": [
+        {
+          "cluster_id": -1,
+          "noise": true,
+          "users": 3630,
+          "summary": "噪声点集合，不能当作偏好群",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.7261908359997244
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.5637461554080048
+            },
+            {
+              "genre": "Comedy",
+              "smoothed_mean": 3.5516638568613397
+            }
+          ],
+          "mean_history_count": 177.84462809917355,
+          "representative_movies": [
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 2064
+            },
+            {
+              "movie_id": 1196,
+              "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+              "training_ratings": 1944
+            },
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 1933
+            },
+            {
+              "movie_id": 1210,
+              "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+              "training_ratings": 1829
+            },
+            {
+              "movie_id": 589,
+              "title": "Terminator 2: Judgment Day (1991)",
+              "training_ratings": 1708
+            }
+          ]
+        },
+        {
+          "cluster_id": 0,
+          "noise": false,
+          "users": 1575,
+          "summary": "Drama / Comedy / Action 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.5727721075384715
+            },
+            {
+              "genre": "Comedy",
+              "smoothed_mean": 3.4002005374303708
+            },
+            {
+              "genre": "Action",
+              "smoothed_mean": 3.3738253959721094
+            }
+          ],
+          "mean_history_count": 67.30222222222223,
+          "representative_movies": [
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 717
+            },
+            {
+              "movie_id": 1210,
+              "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+              "training_ratings": 518
+            },
+            {
+              "movie_id": 2028,
+              "title": "Saving Private Ryan (1998)",
+              "training_ratings": 498
+            },
+            {
+              "movie_id": 480,
+              "title": "Jurassic Park (1993)",
+              "training_ratings": 485
+            },
+            {
+              "movie_id": 589,
+              "title": "Terminator 2: Judgment Day (1991)",
+              "training_ratings": 469
+            }
+          ]
+        },
+        {
+          "cluster_id": 1,
+          "noise": false,
+          "users": 12,
+          "summary": "Drama / Action / Thriller 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.887772301269314
+            },
+            {
+              "genre": "Action",
+              "smoothed_mean": 3.831546824970889
+            },
+            {
+              "genre": "Thriller",
+              "smoothed_mean": 3.7976390947182606
+            }
+          ],
+          "mean_history_count": 120.75,
+          "representative_movies": [
+            {
+              "movie_id": 608,
+              "title": "Fargo (1996)",
+              "training_ratings": 11
+            },
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 10
+            },
+            {
+              "movie_id": 593,
+              "title": "Silence of the Lambs, The (1991)",
+              "training_ratings": 9
+            },
+            {
+              "movie_id": 1580,
+              "title": "Men in Black (1997)",
+              "training_ratings": 9
+            },
+            {
+              "movie_id": 2858,
+              "title": "American Beauty (1999)",
+              "training_ratings": 9
+            }
+          ]
+        },
+        {
+          "cluster_id": 2,
+          "noise": false,
+          "users": 24,
+          "summary": "Drama / War / Thriller 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Drama",
+              "smoothed_mean": 4.026251387671261
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.985913885020715
+            },
+            {
+              "genre": "Thriller",
+              "smoothed_mean": 3.885367055395681
+            }
+          ],
+          "mean_history_count": 352.375,
+          "representative_movies": [
+            {
+              "movie_id": 1196,
+              "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+              "training_ratings": 22
+            },
+            {
+              "movie_id": 1214,
+              "title": "Alien (1979)",
+              "training_ratings": 22
+            },
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 21
+            },
+            {
+              "movie_id": 593,
+              "title": "Silence of the Lambs, The (1991)",
+              "training_ratings": 21
+            },
+            {
+              "movie_id": 608,
+              "title": "Fargo (1996)",
+              "training_ratings": 21
+            }
+          ]
+        },
+        {
+          "cluster_id": 3,
+          "noise": false,
+          "users": 10,
+          "summary": "Film-Noir / Drama / War 平滑均分较高",
+          "top_genres": [
+            {
+              "genre": "Film-Noir",
+              "smoothed_mean": 3.9331226624963955
+            },
+            {
+              "genre": "Drama",
+              "smoothed_mean": 3.911950729386887
+            },
+            {
+              "genre": "War",
+              "smoothed_mean": 3.848345282751795
+            }
+          ],
+          "mean_history_count": 635.8,
+          "representative_movies": [
+            {
+              "movie_id": 260,
+              "title": "Star Wars: Episode IV - A New Hope (1977)",
+              "training_ratings": 10
+            },
+            {
+              "movie_id": 541,
+              "title": "Blade Runner (1982)",
+              "training_ratings": 10
+            },
+            {
+              "movie_id": 593,
+              "title": "Silence of the Lambs, The (1991)",
+              "training_ratings": 10
+            },
+            {
+              "movie_id": 608,
+              "title": "Fargo (1996)",
+              "training_ratings": 10
+            },
+            {
+              "movie_id": 919,
+              "title": "Wizard of Oz, The (1939)",
+              "training_ratings": 10
+            }
+          ]
+        }
+      ],
+      "model_version": "dbscan-64ac6b2f29f5d9d7"
+    }
+  },
+  "reduction": {
+    "pca": {
+      "algorithm": "pca",
+      "params": {
+        "n_components": 11,
+        "svd_solver": "full"
+      },
+      "original_dimensions": 19,
+      "dimensions": 11,
+      "requested_retention": 0.9,
+      "explained_variance_ratio": 0.9035005492417536,
+      "retention_met": true,
+      "component_variance_ratios": [
+        0.446111034614741,
+        0.10460147962815455,
+        0.08613858531241508,
+        0.0540049234687128,
+        0.04460282644573422,
+        0.03949045713391739,
+        0.03307585530441291,
+        0.02677278970701852,
+        0.025397703570409373,
+        0.023910405708504966,
+        0.019394488347732775
+      ],
+      "reconstruction_mse": 0.096499450758247,
+      "retained_energy": 0.998932578998088,
+      "projection_2d_variance_ratio": 0.5507125142428956,
+      "resources": {
+        "fit_transform_seconds": 0.014853799999400508,
+        "input_bytes": 798152,
+        "output_bytes": 462088,
+        "byte_ratio": 0.5789473684210527,
+        "note": "数组实际字节数；不等同进程峰值内存。耗时含选维探测和二维投影",
+        "model_bytes": 544884
+      },
+      "comparison": {
+        "algorithm": "kmeans",
+        "original": {
+          "clusters": 5,
+          "noise_count": 0,
+          "noise_rate": 0.0,
+          "silhouette": 0.12751040329568525,
+          "calinski_harabasz": 985.9156143662448,
+          "davies_bouldin": 2.0380810143397836,
+          "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+          "metric_sample_count": 2000,
+          "unavailable_reason": null
+        },
+        "reduced": {
+          "clusters": 5,
+          "noise_count": 0,
+          "noise_rate": 0.0,
+          "silhouette": 0.14926955494241323,
+          "calinski_harabasz": 1184.9317980085304,
+          "davies_bouldin": 1.847756362607747,
+          "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+          "metric_sample_count": 2000,
+          "unavailable_reason": null
+        },
+        "original_fit_seconds": 8.381767000002583,
+        "reduced_fit_seconds": 0.19938069999989239,
+        "adjusted_rand_including_noise": 0.9746275109634815,
+        "adjusted_rand_non_noise": 0.9746275109634815,
+        "non_noise_overlap": 5251,
+        "note": "ARI 比较标签一致性；不代表语义真实性或因果关系"
+      },
+      "coordinate_file": "coordinates-pca.tsv",
+      "chart_file": "projection-pca.svg",
+      "model_version": "pca-e8251750f5bc1873"
+    },
+    "truncated_svd": {
+      "algorithm": "truncated_svd",
+      "params": {
+        "n_components": 11,
+        "algorithm": "randomized",
+        "n_iter": 7,
+        "random_state": 42
+      },
+      "original_dimensions": 19,
+      "dimensions": 11,
+      "requested_retention": 0.9,
+      "explained_variance_ratio": 0.9026279574525587,
+      "retention_met": true,
+      "component_variance_ratios": [
+        0.4176161413509748,
+        0.11896478550854257,
+        0.08623720564594604,
+        0.05400501071052829,
+        0.0507282118119262,
+        0.04350924158217958,
+        0.03335794966285561,
+        0.029190057947510218,
+        0.02552687204870828,
+        0.024029589740113592,
+        0.019462891443273508
+      ],
+      "reconstruction_mse": 0.09737427301184953,
+      "retained_energy": 0.9989229022212867,
+      "projection_2d_variance_ratio": 0.5365809268591857,
+      "resources": {
+        "fit_transform_seconds": 0.04800980000072741,
+        "input_bytes": 798152,
+        "output_bytes": 462088,
+        "byte_ratio": 0.5789473684210527,
+        "note": "数组实际字节数；不等同进程峰值内存。耗时含选维探测和二维投影",
+        "model_bytes": 547063
+      },
+      "comparison": {
+        "algorithm": "kmeans",
+        "original": {
+          "clusters": 5,
+          "noise_count": 0,
+          "noise_rate": 0.0,
+          "silhouette": 0.12751040329568525,
+          "calinski_harabasz": 985.9156143662448,
+          "davies_bouldin": 2.0380810143397836,
+          "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+          "metric_sample_count": 2000,
+          "unavailable_reason": null
+        },
+        "reduced": {
+          "clusters": 5,
+          "noise_count": 0,
+          "noise_rate": 0.0,
+          "silhouette": 0.14907840097827443,
+          "calinski_harabasz": 1185.4610780976247,
+          "davies_bouldin": 1.8540940341542254,
+          "metric_population": "非噪声用户；silhouette 最多固定随机抽样 2000 人",
+          "metric_sample_count": 2000,
+          "unavailable_reason": null
+        },
+        "original_fit_seconds": 8.381767000002583,
+        "reduced_fit_seconds": 0.1874361999980465,
+        "adjusted_rand_including_noise": 0.9643392834726273,
+        "adjusted_rand_non_noise": 0.9643392834726273,
+        "non_noise_overlap": 5251,
+        "note": "ARI 比较标签一致性；不代表语义真实性或因果关系"
+      },
+      "coordinate_file": "coordinates-truncated_svd.tsv",
+      "chart_file": "projection-truncated_svd.svg",
+      "model_version": "truncated_svd-730c465970ccee2b"
+    }
+  },
+  "limitations": [
+    "预测是在已观测评分事件上学到的高分概率估计，不等于一定观看、评分或推荐质量，且未经概率校准。",
+    "训练事件仅用严格早于该时间戳的历史；验证、测试和公开推断冻结 T1 快照，忽略 T1 后反馈。",
+    "人口属性与电影类型缺少变更时间，假定预测前已可获得；数据合法性不能证明属性现实真实。",
+    "历史数据来自 2000–2003 年且包含实验异常注入，不能证明适用于当下用户偏好。",
+    "用户画像只使用训练期；历史不足不分群。聚类是统计描述，群名与代表内容不能视为因果或真人标签。",
+    "降维聚类在同一训练用户群上对照；内部指标不代表外部真值。DBSCAN 的噪声比例必须与非噪声指标共同阅读。",
+    "训练使用单机 scikit-learn；复用既有 Hadoop 清洗证据，本轮不宣称重新运行 YARN 或分布式训练。",
+    "未提供聚类、降维 PPT 原文件；选用 K-Means/DBSCAN/PCA/截断 SVD，算法是否全部位于课件范围仍待课程方核对。"
+  ],
+  "algorithm_selection": {
+    "logistic_regression": {
+      "kind": "classification",
+      "name": "逻辑回归",
+      "reason": "线性概率基线；类别独热、多标签类型和标准化历史数值"
+    },
+    "decision_tree": {
+      "kind": "classification",
+      "name": "决策树",
+      "reason": "非线性阈值与交互；深度和叶节点样本数约束过拟合"
+    },
+    "kmeans": {
+      "kind": "clustering",
+      "name": "K-Means",
+      "reason": "欧氏空间质心分群，可解释、可复现"
+    },
+    "dbscan": {
+      "kind": "clustering",
+      "name": "DBSCAN",
+      "reason": "密度分群并标识噪声，不预设群数"
+    },
+    "pca": {
+      "kind": "reduction",
+      "name": "PCA",
+      "reason": "中心化正交投影，以解释方差衡量信息保留"
+    },
+    "truncated_svd": {
+      "kind": "reduction",
+      "name": "截断 SVD",
+      "reason": "奇异值低秩投影，可拓展到稀疏画像"
+    }
+  },
+  "population": {
+    "train": {
+      "events": 767867,
+      "positive": 444728,
+      "negative": 323139
+    },
+    "validation": {
+      "events": 95983,
+      "positive": 55256,
+      "negative": 40727
+    },
+    "test": {
+      "events": 95984,
+      "positive": 52196,
+      "negative": 43788
+    }
+  },
+  "test_policy": "两模型参数和阈值均锁定后，只执行一次测试评价；不合并训练与验证重训",
+  "baselines": {
+    "validation_all_positive": {
+      "f1": 0.7307109938574045,
+      "roc_auc": 0.5,
+      "pr_auc": 0.5756852776012419,
+      "precision": 0.5756852776012419,
+      "recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          40727
+        ],
+        [
+          0,
+          55256
+        ]
+      ],
+      "samples": 95983,
+      "positive_rate": 0.5756852776012419,
+      "unavailable_reason": null
+    },
+    "test_all_positive": {
+      "f1": 0.7044945336752598,
+      "roc_auc": 0.5,
+      "pr_auc": 0.5437989664944157,
+      "precision": 0.5437989664944157,
+      "recall": 1.0,
+      "confusion_matrix": [
+        [
+          0,
+          43788
+        ],
+        [
+          0,
+          52196
+        ]
+      ],
+      "samples": 95984,
+      "positive_rate": 0.5437989664944157,
+      "unavailable_reason": null
+    }
+  },
+  "profiles": {
+    "total_users": 5969,
+    "eligible_users": 5251,
+    "insufficient_history_users": 718,
+    "dimensions": 19,
+    "feature_names": [
+      "smoothed_mean_Action",
+      "smoothed_mean_Adventure",
+      "smoothed_mean_Animation",
+      "smoothed_mean_Children's",
+      "smoothed_mean_Comedy",
+      "smoothed_mean_Crime",
+      "smoothed_mean_Documentary",
+      "smoothed_mean_Drama",
+      "smoothed_mean_Fantasy",
+      "smoothed_mean_Film-Noir",
+      "smoothed_mean_Horror",
+      "smoothed_mean_Musical",
+      "smoothed_mean_Mystery",
+      "smoothed_mean_Romance",
+      "smoothed_mean_Sci-Fi",
+      "smoothed_mean_Thriller",
+      "smoothed_mean_War",
+      "smoothed_mean_Western",
+      "log1p_history_count"
+    ],
+    "cutoff": 975693789,
+    "smoothing": {
+      "prior_mean": 3.0,
+      "prior_weight": 5
+    },
+    "min_history": 5,
+    "scaling": "训练期按列标准差缩放，不预先中心化；PCA 内部中心化，截断 SVD 不中心化"
+  },
+  "analysis_version": "analysis-b903ff7c5ad2815b"
+}

@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
 
   app:
-    image: movielens-governance:1.0.0
+    image: movielens-governance:2.0.0
     build:
       context: .
       target: app
@@ -40,8 +40,10 @@ services:
       ARTIFACT_DIR: /app/artifacts
       STATE_DB: /app/state/tasks.db
       HADOOP_HOME: /opt/hadoop
+      ITERATION1_RESULTS_DIR: /app/iteration1-results
     volumes:
       - ./ml-1m:/app/data/ml-1m:ro
+      - ./final_submission/MovieLens_Iteration1_Final/results:/app/iteration1-results:ro
       - app-artifacts:/app/artifacts
       - app-state:/app/state
     ports:

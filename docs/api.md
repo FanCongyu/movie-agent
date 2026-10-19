@@ -1,5 +1,7 @@
 # Agent 工具与 REST API
 
+本文描述迭代一接口。迭代二新增接口与六个独立工具见 [iteration2-api.md](iteration2-api.md)。
+
 ## Agent 工具
 
 - `run_governance(task_id)`：进入已登记任务的完整治理工作流。

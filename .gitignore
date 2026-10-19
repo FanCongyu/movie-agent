@@ -11,3 +11,10 @@ frontend/dist/
 frontend/vite.config.js
 frontend/vite.config.d.ts
 *.log
+.venv/
+tmp/
+backend/static/
+*.joblib
+*.npz
+*.npy
+playwright-report/

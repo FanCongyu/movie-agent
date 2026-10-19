@@ -1,0 +1,19 @@
+{
+  "run_id": "ae732932-110f-4848-99dd-c14fd0b476ee",
+  "url": "http://127.0.0.1:8765",
+  "checks": {
+    "real_full_report_rendered": true,
+    "two_real_svg_charts_loaded": true,
+    "default_prediction_calls_two_tools": true,
+    "selected_classifier_is_independent": true,
+    "user_cluster_query_has_two_memberships": true,
+    "natural_dimension_override_recomputed": true,
+    "unknown_id_shows_error_without_stale_prediction": true,
+    "evidence_followup_uses_recorded_limitations": true,
+    "all_user_projection_points": 10502,
+    "real_report_download": 4350040,
+    "iteration1_workspace_available": true,
+    "mobile_no_horizontal_overflow": true,
+    "javascript_errors": []
+  }
+}

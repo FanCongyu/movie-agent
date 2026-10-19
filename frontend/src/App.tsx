@@ -1,4 +1,5 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import AnalysisPanel from "./AnalysisPanel";
 
 const DEFAULT_PROMPT = "请使用默认规则清洗 MovieLens 1M，评估清洗前后的 Accurate、Complete、Unique、Up-to-date、Consistent 五个维度，并说明处理了哪些问题、还有哪些问题无法解决。";
 const PHASES = ["VALIDATING", "PRE_EVALUATING", "CLEANING", "POST_EVALUATING", "REPORTING", "SUCCEEDED"];
@@ -52,6 +53,7 @@ function ScoreCard({ name, before, after }: { name: string; before: number; afte
 }
 
 export default function App() {
+  const [workspace, setWorkspace] = useState("analysis");
   const [prompt, setPrompt] = useState(DEFAULT_PROMPT);
   const [task, setTask] = useState<Task | null>(null);
   const [history, setHistory] = useState<Task[]>([]);
@@ -127,7 +129,7 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="topbar">
-        <div className="brand"><span className="brand-mark">ML</span><div><strong>MovieLens 数据治理</strong><span>Hadoop · Agent · 可追溯评估</span></div></div>
+        <div className="brand"><span className="brand-mark">ML</span><div><strong>MovieLens 治理与分析</strong><span>Hadoop · Agent · 可追溯实验</span></div></div>
         <div className="health-strip" aria-label="系统健康状态">
           <span><StatusDot ok={health?.api === true} />API</span>
           <span><StatusDot ok={health?.hdfs === true} />HDFS</span>
@@ -135,8 +137,8 @@ export default function App() {
           <span className="mode-chip">{health?.llm === "configured" ? "大模型已连接" : "离线 Agent"}</span>
         </div>
       </header>
-
-      <main>
+      <nav className="workspace-tabs" aria-label="选择迭代工作区"><button className={workspace === "governance" ? "active" : ""} onClick={() => setWorkspace("governance")}>迭代一 · 数据治理</button><button className={workspace === "analysis" ? "active" : ""} onClick={() => setWorkspace("analysis")}>迭代二 · 分类、聚类与降维</button></nav>
+      {workspace === "analysis" ? <AnalysisPanel /> : <main>
         <section className="command-card">
           <div className="section-kicker">自然语言任务</div>
           <form onSubmit={submit}>
@@ -202,8 +204,8 @@ export default function App() {
             </>}
           </section>
         </div>
-      </main>
-      <footer>MovieLens 1M · 数据治理迭代一 <span>所有评分与处置数量均来自任务产物</span></footer>
+      </main>}
+      <footer>MovieLens 1M · 治理与分析 Agent <span>所有展示结果均来自实际运行产物</span></footer>
     </div>
   );
 }

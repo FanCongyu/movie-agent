@@ -12,6 +12,7 @@ class Settings:
     state_db: Path = Path(os.getenv("STATE_DB", "state/tasks.db"))
     hadoop_home: Path = Path(os.getenv("HADOOP_HOME", "/opt/hadoop"))
     hadoop_mode: str = os.getenv("HADOOP_MODE", "streaming")
+    iteration1_dir: Path = Path(os.getenv("ITERATION1_RESULTS_DIR", "final_submission/MovieLens_Iteration1_Final/results"))
     llm_base_url: str = os.getenv("LLM_BASE_URL", "")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
     llm_model: str = os.getenv("LLM_MODEL", "")

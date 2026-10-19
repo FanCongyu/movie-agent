@@ -16,6 +16,8 @@ from .config import settings
 from .db import TaskStore
 from .models import QuestionAnswer, QuestionCreate, TaskCreate, TaskStatus, TaskView
 from .pipeline import GovernancePipeline
+from .analysis.routes import create_router
+from .analysis.service import AnalysisService
 
 
 settings.artifact_dir.mkdir(parents=True, exist_ok=True)
@@ -24,7 +26,9 @@ pipeline = GovernancePipeline(settings, store)
 agent = GovernanceAgent(settings, store)
 executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="governance-task")
 
-app = FastAPI(title="MovieLens 数据治理 Agent", version="1.0.0")
+app = FastAPI(title="MovieLens 治理与分析 Agent", version="2.0.0")
+analysis_service = AnalysisService(settings, store)
+app.include_router(create_router(analysis_service))
 
 
 def task_view(row: dict) -> TaskView:
