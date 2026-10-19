@@ -1,0 +1,35 @@
+{
+  "task_id": "29df4952-2332-48ad-8cee-e459531f824c",
+  "run_date": "2026-09-30",
+  "execution": {
+    "engine": "Hadoop Streaming on YARN",
+    "verified_hadoop": true,
+    "applications": [
+      "application_1790768647830_0002",
+      "application_1790768647830_0003",
+      "application_1790768647830_0004"
+    ]
+  },
+  "versions": {
+    "data": "raw-46bfa0020d750da3",
+    "clean": "clean-d801478378aa4b26",
+    "rules": "clean-rules-v1.0.0",
+    "scoring": "scoring-v1.0.0"
+  },
+  "scores": {
+    "before": {"Accurate": 97.28, "Complete": 99.47, "Unique": 95.89, "Up-to-date": 94.88, "Consistent": 96.86},
+    "after": {"Accurate": 100.0, "Complete": 100.0, "Unique": 100.0, "Up-to-date": 100.0, "Consistent": 100.0}
+  },
+  "disposition": {
+    "users": {"input": 6946, "cleaned": 5969, "repaired": 25, "duplicate": 163, "quarantine": 814},
+    "movies": {"input": 4465, "cleaned": 3894, "repaired": 18, "duplicate": 117, "quarantine": 454},
+    "ratings": {"input": 1150241, "cleaned": 959834, "repaired": 0, "duplicate": 50827, "quarantine": 139580}
+  },
+  "time_split": {
+    "t1": 975693789,
+    "t2": 977984495,
+    "t1_utc": "2000-12-01T18:03:09+00:00",
+    "t2_utc": "2000-12-28T06:21:35+00:00",
+    "counts": {"train": 767867, "validation": 95983, "test": 95984}
+  }
+}

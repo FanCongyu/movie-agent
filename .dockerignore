@@ -1,0 +1,14 @@
+.git
+.env
+__pycache__
+*.pyc
+.pytest_cache
+artifacts
+state
+ml-1m
+__MACOSX
+frontend/node_modules
+frontend/dist
+docs
+tests
+*.md

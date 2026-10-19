@@ -1,0 +1,1073 @@
+{
+  "task_id": "29df4952-2332-48ad-8cee-e459531f824c",
+  "generated_at": "2026-09-30T11:53:53.128013+00:00",
+  "data_version": "raw-46bfa0020d750da3",
+  "clean_version": "clean-d801478378aa4b26",
+  "rule_version": "clean-rules-v1.0.0",
+  "scoring_version": "scoring-v1.0.0",
+  "scores": {
+    "before": {
+      "Accurate": 97.28,
+      "Complete": 99.47,
+      "Unique": 95.89,
+      "Consistent": 96.86,
+      "Up-to-date": 94.88
+    },
+    "after": {
+      "Accurate": 100.0,
+      "Complete": 100.0,
+      "Unique": 100.0,
+      "Consistent": 100.0,
+      "Up-to-date": 100.0
+    }
+  },
+  "indicators": {
+    "before": {
+      "accurate.rating_domain": {
+        "rate": 0.96184713,
+        "passed": 1106356,
+        "total": 1150241
+      },
+      "accurate.timestamp_domain": {
+        "rate": 0.98336957,
+        "passed": 1131112,
+        "total": 1150241
+      },
+      "accurate.gender_domain": {
+        "rate": 0.98229197,
+        "passed": 6823,
+        "total": 6946
+      },
+      "accurate.age_domain": {
+        "rate": 0.98229197,
+        "passed": 6823,
+        "total": 6946
+      },
+      "accurate.occupation_domain": {
+        "rate": 0.98229197,
+        "passed": 6823,
+        "total": 6946
+      },
+      "accurate.genre_domain": {
+        "rate": 0.94983203,
+        "passed": 4241,
+        "total": 4465
+      },
+      "accurate.title_year": {
+        "rate": 0.9675252,
+        "passed": 4320,
+        "total": 4465
+      },
+      "complete.users.UserID": {
+        "rate": 1.0,
+        "passed": 6946,
+        "total": 6946
+      },
+      "complete.users.Gender": {
+        "rate": 0.99668874,
+        "passed": 6923,
+        "total": 6946
+      },
+      "complete.users.Age": {
+        "rate": 0.99668874,
+        "passed": 6923,
+        "total": 6946
+      },
+      "complete.users.Occupation": {
+        "rate": 0.99668874,
+        "passed": 6923,
+        "total": 6946
+      },
+      "complete.users.Zip-code": {
+        "rate": 0.99222574,
+        "passed": 6892,
+        "total": 6946
+      },
+      "complete.movies.MovieID": {
+        "rate": 1.0,
+        "passed": 4465,
+        "total": 4465
+      },
+      "complete.movies.Title": {
+        "rate": 0.98051512,
+        "passed": 4378,
+        "total": 4465
+      },
+      "complete.movies.Genres": {
+        "rate": 0.98880179,
+        "passed": 4415,
+        "total": 4465
+      },
+      "complete.ratings.UserID": {
+        "rate": 0.99706496,
+        "passed": 1146865,
+        "total": 1150241
+      },
+      "complete.ratings.MovieID": {
+        "rate": 0.99706496,
+        "passed": 1146865,
+        "total": 1150241
+      },
+      "complete.ratings.Rating": {
+        "rate": 0.99706496,
+        "passed": 1146865,
+        "total": 1150241
+      },
+      "complete.ratings.Timestamp": {
+        "rate": 0.99380478,
+        "passed": 1143115,
+        "total": 1150241
+      },
+      "unique.users": {
+        "rate": 0.95824935,
+        "passed": 6656,
+        "total": 6946
+      },
+      "unique.movies": {
+        "rate": 0.96326988,
+        "passed": 4301,
+        "total": 4465
+      },
+      "unique.ratings": {
+        "rate": 0.95530067,
+        "passed": 1098826,
+        "total": 1150241
+      },
+      "up_to_date.valid_timestamp": {
+        "rate": 0.93608557,
+        "passed": 1076724,
+        "total": 1150241
+      },
+      "up_to_date.historical_coverage": {
+        "rate": 0.99977745,
+        "passed": 1046454590,
+        "total": 1046476799
+      },
+      "consistent.schema": {
+        "rate": 0.98822281,
+        "passed": 1147971,
+        "total": 1161652
+      },
+      "consistent.types": {
+        "rate": 0.96441792,
+        "passed": 1120318,
+        "total": 1161652
+      },
+      "consistent.user_key": {
+        "rate": 0.96022549,
+        "passed": 6132,
+        "total": 6386
+      },
+      "consistent.movie_key": {
+        "rate": 0.9771011,
+        "passed": 4011,
+        "total": 4105
+      },
+      "consistent.rating_event": {
+        "rate": 0.94464041,
+        "passed": 1017117,
+        "total": 1076724
+      },
+      "consistent.user_reference": {
+        "rate": 0.96756272,
+        "passed": 1041798,
+        "total": 1076724
+      },
+      "consistent.movie_reference": {
+        "rate": 0.97823398,
+        "passed": 1053288,
+        "total": 1076724
+      }
+    },
+    "after": {
+      "accurate.rating_domain": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "accurate.timestamp_domain": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "accurate.gender_domain": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "accurate.age_domain": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "accurate.occupation_domain": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "accurate.genre_domain": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "accurate.title_year": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "complete.users.UserID": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "complete.users.Gender": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "complete.users.Age": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "complete.users.Occupation": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "complete.users.Zip-code": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "complete.movies.MovieID": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "complete.movies.Title": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "complete.movies.Genres": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "complete.ratings.UserID": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "complete.ratings.MovieID": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "complete.ratings.Rating": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "complete.ratings.Timestamp": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "unique.users": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "unique.movies": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "unique.ratings": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "up_to_date.valid_timestamp": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "up_to_date.historical_coverage": {
+        "rate": 0.99977745,
+        "passed": 1046454590,
+        "total": 1046476799
+      },
+      "consistent.schema": {
+        "rate": 1.0,
+        "passed": 969697,
+        "total": 969697
+      },
+      "consistent.types": {
+        "rate": 1.0,
+        "passed": 969697,
+        "total": 969697
+      },
+      "consistent.user_key": {
+        "rate": 1.0,
+        "passed": 5969,
+        "total": 5969
+      },
+      "consistent.movie_key": {
+        "rate": 1.0,
+        "passed": 3894,
+        "total": 3894
+      },
+      "consistent.rating_event": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "consistent.user_reference": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      },
+      "consistent.movie_reference": {
+        "rate": 1.0,
+        "passed": 959834,
+        "total": 959834
+      }
+    }
+  },
+  "disposition": {
+    "users": {
+      "input": 6946,
+      "cleaned": 5969,
+      "repaired": 25,
+      "duplicate": 163,
+      "quarantine": 814
+    },
+    "movies": {
+      "input": 4465,
+      "cleaned": 3894,
+      "repaired": 18,
+      "duplicate": 117,
+      "quarantine": 454
+    },
+    "ratings": {
+      "input": 1150241,
+      "cleaned": 959834,
+      "repaired": 0,
+      "duplicate": 50827,
+      "quarantine": 139580
+    }
+  },
+  "fixes": {
+    "users.DELIMITER_NORMALIZED": 25,
+    "movies.WHITESPACE_TRIMMED": 18
+  },
+  "quarantine_reasons": {
+    "users.ZIP_FORMAT": 161,
+    "users.KEY_CONFLICT": 254,
+    "users.GENDER_DOMAIN": 123,
+    "users.FIELD_COUNT": 63,
+    "users.MISSING_REQUIRED": 123,
+    "users.AGE_DOMAIN": 123,
+    "users.TYPE_INVALID": 46,
+    "users.OCCUPATION_DOMAIN": 123,
+    "users.EXACT_DUPLICATE": 163,
+    "movies.KEY_CONFLICT": 94,
+    "movies.GENRE_DOMAIN": 224,
+    "movies.EXACT_DUPLICATE": 117,
+    "movies.MISSING_REQUIRED": 108,
+    "movies.TITLE_YEAR": 145,
+    "movies.FIELD_COUNT": 70,
+    "movies.TYPE_INVALID": 29,
+    "ratings.TYPE_INVALID": 41259,
+    "ratings.RATING_DOMAIN": 43885,
+    "ratings.FIELD_COUNT": 7502,
+    "ratings.TIMESTAMP_DOMAIN": 19129,
+    "ratings.EVENT_CONFLICT": 8098,
+    "ratings.MISSING_REQUIRED": 17254,
+    "ratings.ORPHAN_USER": 34926,
+    "ratings.ORPHAN_MOVIE": 23436,
+    "ratings.EXACT_DUPLICATE": 50827
+  },
+  "representative_issues": {
+    "users.ZIP_FORMAT": [
+      {
+        "table": "users",
+        "line": 1,
+        "reason": "users.ZIP_FORMAT",
+        "original": "3165::M::35::7::12"
+      },
+      {
+        "table": "users",
+        "line": 7,
+        "reason": "users.ZIP_FORMAT",
+        "original": "418::F::25::3::ABCDE"
+      },
+      {
+        "table": "users",
+        "line": 97,
+        "reason": "users.ZIP_FORMAT",
+        "original": "3645::M::35::17"
+      },
+      {
+        "table": "users",
+        "line": 112,
+        "reason": "users.ZIP_FORMAT",
+        "original": "1385::F::25::5::ABCDE"
+      },
+      {
+        "table": "users",
+        "line": 115,
+        "reason": "users.ZIP_FORMAT",
+        "original": "293::M::56::1::12"
+      }
+    ],
+    "users.GENDER_DOMAIN": [
+      {
+        "table": "users",
+        "line": 54,
+        "reason": "users.GENDER_DOMAIN",
+        "original": "481::X::45::7::55115"
+      },
+      {
+        "table": "users",
+        "line": 151,
+        "reason": "users.GENDER_DOMAIN",
+        "original": "1904::::18::1::30115"
+      },
+      {
+        "table": "users",
+        "line": 192,
+        "reason": "users.GENDER_DOMAIN",
+        "original": "225::::25::7::11215"
+      },
+      {
+        "table": "users",
+        "line": 202,
+        "reason": "users.GENDER_DOMAIN",
+        "original": "796::::50::6::98237"
+      },
+      {
+        "table": "users",
+        "line": 214,
+        "reason": "users.GENDER_DOMAIN",
+        "original": "3323::X::35::14::11784"
+      }
+    ],
+    "users.FIELD_COUNT": [
+      {
+        "table": "users",
+        "line": 85,
+        "reason": "users.FIELD_COUNT",
+        "original": "1268::M::50::2::10028::EXTRA_FIELD"
+      },
+      {
+        "table": "users",
+        "line": 97,
+        "reason": "users.FIELD_COUNT",
+        "original": "3645::M::35::17"
+      },
+      {
+        "table": "users",
+        "line": 139,
+        "reason": "users.FIELD_COUNT",
+        "original": "2201::M::56::20::46804::EXTRA_FIELD"
+      },
+      {
+        "table": "users",
+        "line": 155,
+        "reason": "users.FIELD_COUNT",
+        "original": "2102::M::25::11::48825::EXTRA_FIELD"
+      },
+      {
+        "table": "users",
+        "line": 229,
+        "reason": "users.FIELD_COUNT",
+        "original": "1135::M::50::13"
+      }
+    ],
+    "users.SCHEMA": [
+      {
+        "table": "users",
+        "line": 85,
+        "reason": "users.SCHEMA",
+        "original": "1268::M::50::2::10028::EXTRA_FIELD"
+      },
+      {
+        "table": "users",
+        "line": 97,
+        "reason": "users.SCHEMA",
+        "original": "3645::M::35::17"
+      },
+      {
+        "table": "users",
+        "line": 139,
+        "reason": "users.SCHEMA",
+        "original": "2201::M::56::20::46804::EXTRA_FIELD"
+      },
+      {
+        "table": "users",
+        "line": 152,
+        "reason": "users.SCHEMA",
+        "original": "3036:M:56:13:14843"
+      },
+      {
+        "table": "users",
+        "line": 155,
+        "reason": "users.SCHEMA",
+        "original": "2102::M::25::11::48825::EXTRA_FIELD"
+      }
+    ],
+    "users.MISSING_REQUIRED": [
+      {
+        "table": "users",
+        "line": 97,
+        "reason": "users.MISSING_REQUIRED",
+        "original": "3645::M::35::17"
+      },
+      {
+        "table": "users",
+        "line": 126,
+        "reason": "users.MISSING_REQUIRED",
+        "original": "1675::F::25::6::"
+      },
+      {
+        "table": "users",
+        "line": 151,
+        "reason": "users.MISSING_REQUIRED",
+        "original": "1904::::18::1::30115"
+      },
+      {
+        "table": "users",
+        "line": 153,
+        "reason": "users.MISSING_REQUIRED",
+        "original": "4047::M::18::4::"
+      },
+      {
+        "table": "users",
+        "line": 171,
+        "reason": "users.MISSING_REQUIRED",
+        "original": "1344::F::::9::43420"
+      }
+    ],
+    "users.AGE_DOMAIN": [
+      {
+        "table": "users",
+        "line": 165,
+        "reason": "users.AGE_DOMAIN",
+        "original": "3633::M::30::18::60441"
+      },
+      {
+        "table": "users",
+        "line": 171,
+        "reason": "users.AGE_DOMAIN",
+        "original": "1344::F::::9::43420"
+      },
+      {
+        "table": "users",
+        "line": 194,
+        "reason": "users.AGE_DOMAIN",
+        "original": "129::M::::11::20164"
+      },
+      {
+        "table": "users",
+        "line": 208,
+        "reason": "users.AGE_DOMAIN",
+        "original": "969::F::30::11::19103"
+      },
+      {
+        "table": "users",
+        "line": 221,
+        "reason": "users.AGE_DOMAIN",
+        "original": "205::M::30::12::97333"
+      }
+    ],
+    "users.TYPE_INVALID": [
+      {
+        "table": "users",
+        "line": 171,
+        "reason": "users.TYPE_INVALID",
+        "original": "1344::F::::9::43420"
+      },
+      {
+        "table": "users",
+        "line": 194,
+        "reason": "users.TYPE_INVALID",
+        "original": "129::M::::11::20164"
+      },
+      {
+        "table": "users",
+        "line": 679,
+        "reason": "users.TYPE_INVALID",
+        "original": "3798::M::::7::48326"
+      },
+      {
+        "table": "users",
+        "line": 695,
+        "reason": "users.TYPE_INVALID",
+        "original": "3004::F::::4::02138"
+      },
+      {
+        "table": "users",
+        "line": 1086,
+        "reason": "users.TYPE_INVALID",
+        "original": "2593::M::56::::95816"
+      }
+    ],
+    "users.OCCUPATION_DOMAIN": [
+      {
+        "table": "users",
+        "line": 265,
+        "reason": "users.OCCUPATION_DOMAIN",
+        "original": "1678::F::18::99::97070"
+      },
+      {
+        "table": "users",
+        "line": 279,
+        "reason": "users.OCCUPATION_DOMAIN",
+        "original": "3237::M::35::99::05401"
+      },
+      {
+        "table": "users",
+        "line": 309,
+        "reason": "users.OCCUPATION_DOMAIN",
+        "original": "1163::M::1::99::70448"
+      },
+      {
+        "table": "users",
+        "line": 318,
+        "reason": "users.OCCUPATION_DOMAIN",
+        "original": "1287::F::50::99::94611"
+      },
+      {
+        "table": "users",
+        "line": 331,
+        "reason": "users.OCCUPATION_DOMAIN",
+        "original": "2823::M::25::99::02452"
+      }
+    ],
+    "movies.GENRE_DOMAIN": [
+      {
+        "table": "movies",
+        "line": 38,
+        "reason": "movies.GENRE_DOMAIN",
+        "original": "1216::Big Blue, The (Le Grand Bleu) (1988)::Adventure|Romance|UnknownGenre"
+      },
+      {
+        "table": "movies",
+        "line": 41,
+        "reason": "movies.GENRE_DOMAIN",
+        "original": "415::Another Stakeout (1993)::Comedy|Thriller|UnknownGenre"
+      },
+      {
+        "table": "movies",
+        "line": 51,
+        "reason": "movies.GENRE_DOMAIN",
+        "original": "564::Conflicting title for Chasers (1994)::Drama|UnknownGenre"
+      },
+      {
+        "table": "movies",
+        "line": 52,
+        "reason": "movies.GENRE_DOMAIN",
+        "original": "2354::Rugrats Movie, The (1998)::Animation|Children's|Comedy|UnknownGenre"
+      },
+      {
+        "table": "movies",
+        "line": 77,
+        "reason": "movies.GENRE_DOMAIN",
+        "original": "2761::Conflicting title for Iron Giant, The (1999)::Drama|UnknownGenre"
+      }
+    ],
+    "movies.MISSING_REQUIRED": [
+      {
+        "table": "movies",
+        "line": 78,
+        "reason": "movies.MISSING_REQUIRED",
+        "original": "2720::::Action|Adventure|Children's|Comedy"
+      },
+      {
+        "table": "movies",
+        "line": 94,
+        "reason": "movies.MISSING_REQUIRED",
+        "original": "416::::Western"
+      },
+      {
+        "table": "movies",
+        "line": 128,
+        "reason": "movies.MISSING_REQUIRED",
+        "original": "2339::::Comedy|Romance"
+      },
+      {
+        "table": "movies",
+        "line": 236,
+        "reason": "movies.MISSING_REQUIRED",
+        "original": "2764::::Crime|Drama|Thriller"
+      },
+      {
+        "table": "movies",
+        "line": 267,
+        "reason": "movies.MISSING_REQUIRED",
+        "original": "32|Twelve Monkeys (1995)|Drama|Sci-Fi"
+      }
+    ],
+    "movies.TITLE_YEAR": [
+      {
+        "table": "movies",
+        "line": 78,
+        "reason": "movies.TITLE_YEAR",
+        "original": "2720::::Action|Adventure|Children's|Comedy"
+      },
+      {
+        "table": "movies",
+        "line": 94,
+        "reason": "movies.TITLE_YEAR",
+        "original": "416::::Western"
+      },
+      {
+        "table": "movies",
+        "line": 128,
+        "reason": "movies.TITLE_YEAR",
+        "original": "2339::::Comedy|Romance"
+      },
+      {
+        "table": "movies",
+        "line": 236,
+        "reason": "movies.TITLE_YEAR",
+        "original": "2764::::Crime|Drama|Thriller"
+      },
+      {
+        "table": "movies",
+        "line": 267,
+        "reason": "movies.TITLE_YEAR",
+        "original": "32|Twelve Monkeys (1995)|Drama|Sci-Fi"
+      }
+    ],
+    "movies.FIELD_COUNT": [
+      {
+        "table": "movies",
+        "line": 198,
+        "reason": "movies.FIELD_COUNT",
+        "original": "1729::Jackie Brown (1997)::Crime|Drama::EXTRA_FIELD"
+      },
+      {
+        "table": "movies",
+        "line": 267,
+        "reason": "movies.FIELD_COUNT",
+        "original": "32|Twelve Monkeys (1995)|Drama|Sci-Fi"
+      },
+      {
+        "table": "movies",
+        "line": 269,
+        "reason": "movies.FIELD_COUNT",
+        "original": "2204::Saboteur (1942)"
+      },
+      {
+        "table": "movies",
+        "line": 310,
+        "reason": "movies.FIELD_COUNT",
+        "original": "2190::Why Do Fools Fall In Love? (1998)"
+      },
+      {
+        "table": "movies",
+        "line": 354,
+        "reason": "movies.FIELD_COUNT",
+        "original": "3375::Destination Moon (1950)"
+      }
+    ],
+    "movies.SCHEMA": [
+      {
+        "table": "movies",
+        "line": 198,
+        "reason": "movies.SCHEMA",
+        "original": "1729::Jackie Brown (1997)::Crime|Drama::EXTRA_FIELD"
+      },
+      {
+        "table": "movies",
+        "line": 267,
+        "reason": "movies.SCHEMA",
+        "original": "32|Twelve Monkeys (1995)|Drama|Sci-Fi"
+      },
+      {
+        "table": "movies",
+        "line": 269,
+        "reason": "movies.SCHEMA",
+        "original": "2204::Saboteur (1942)"
+      },
+      {
+        "table": "movies",
+        "line": 310,
+        "reason": "movies.SCHEMA",
+        "original": "2190::Why Do Fools Fall In Love? (1998)"
+      },
+      {
+        "table": "movies",
+        "line": 354,
+        "reason": "movies.SCHEMA",
+        "original": "3375::Destination Moon (1950)"
+      }
+    ],
+    "movies.TYPE_INVALID": [
+      {
+        "table": "movies",
+        "line": 267,
+        "reason": "movies.TYPE_INVALID",
+        "original": "32|Twelve Monkeys (1995)|Drama|Sci-Fi"
+      },
+      {
+        "table": "movies",
+        "line": 523,
+        "reason": "movies.TYPE_INVALID",
+        "original": "1336|Body Parts (1991)|Horror"
+      },
+      {
+        "table": "movies",
+        "line": 529,
+        "reason": "movies.TYPE_INVALID",
+        "original": "2325|Orgazmo (1997)|Comedy"
+      },
+      {
+        "table": "movies",
+        "line": 1154,
+        "reason": "movies.TYPE_INVALID",
+        "original": "3519|Force 10 from Navarone (1978)|Action|War"
+      },
+      {
+        "table": "movies",
+        "line": 1202,
+        "reason": "movies.TYPE_INVALID",
+        "original": "2714|Wood, The (1999)|Drama"
+      }
+    ],
+    "ratings.TYPE_INVALID": [
+      {
+        "table": "ratings",
+        "line": 11,
+        "reason": "ratings.TYPE_INVALID",
+        "original": "26::1422::3.5::978139827"
+      },
+      {
+        "table": "ratings",
+        "line": 40,
+        "reason": "ratings.TYPE_INVALID",
+        "original": "17::::4::978160436"
+      },
+      {
+        "table": "ratings",
+        "line": 57,
+        "reason": "ratings.TYPE_INVALID",
+        "original": "6::3565::3.5::978238288"
+      },
+      {
+        "table": "ratings",
+        "line": 133,
+        "reason": "ratings.TYPE_INVALID",
+        "original": "2::2916::3.5::978299809"
+      },
+      {
+        "table": "ratings",
+        "line": 178,
+        "reason": "ratings.TYPE_INVALID",
+        "original": "18::2542::five::978155706"
+      }
+    ],
+    "ratings.RATING_DOMAIN": [
+      {
+        "table": "ratings",
+        "line": 11,
+        "reason": "ratings.RATING_DOMAIN",
+        "original": "26::1422::3.5::978139827"
+      },
+      {
+        "table": "ratings",
+        "line": 34,
+        "reason": "ratings.RATING_DOMAIN",
+        "original": "10::592::6::978227263"
+      },
+      {
+        "table": "ratings",
+        "line": 57,
+        "reason": "ratings.RATING_DOMAIN",
+        "original": "6::3565::3.5::978238288"
+      },
+      {
+        "table": "ratings",
+        "line": 133,
+        "reason": "ratings.RATING_DOMAIN",
+        "original": "2::2916::3.5::978299809"
+      },
+      {
+        "table": "ratings",
+        "line": 178,
+        "reason": "ratings.RATING_DOMAIN",
+        "original": "18::2542::five::978155706"
+      }
+    ],
+    "ratings.FIELD_COUNT": [
+      {
+        "table": "ratings",
+        "line": 13,
+        "reason": "ratings.FIELD_COUNT",
+        "original": "5::1722::2::978246108::EXTRA_FIELD"
+      },
+      {
+        "table": "ratings",
+        "line": 240,
+        "reason": "ratings.FIELD_COUNT",
+        "original": "22::1425::3::978153912::EXTRA_FIELD"
+      },
+      {
+        "table": "ratings",
+        "line": 287,
+        "reason": "ratings.FIELD_COUNT",
+        "original": "22::587::2"
+      },
+      {
+        "table": "ratings",
+        "line": 534,
+        "reason": "ratings.FIELD_COUNT",
+        "original": "10::3948::4::978295480::EXTRA_FIELD"
+      },
+      {
+        "table": "ratings",
+        "line": 865,
+        "reason": "ratings.FIELD_COUNT",
+        "original": "10::1320::3"
+      }
+    ],
+    "ratings.SCHEMA": [
+      {
+        "table": "ratings",
+        "line": 13,
+        "reason": "ratings.SCHEMA",
+        "original": "5::1722::2::978246108::EXTRA_FIELD"
+      },
+      {
+        "table": "ratings",
+        "line": 47,
+        "reason": "ratings.SCHEMA",
+        "original": "25,688,4,978133460"
+      },
+      {
+        "table": "ratings",
+        "line": 49,
+        "reason": "ratings.SCHEMA",
+        "original": "26,3194,5,978271183"
+      },
+      {
+        "table": "ratings",
+        "line": 73,
+        "reason": "ratings.SCHEMA",
+        "original": "4,3468,5,978294008"
+      },
+      {
+        "table": "ratings",
+        "line": 94,
+        "reason": "ratings.SCHEMA",
+        "original": "17,2093,4,978160887"
+      }
+    ],
+    "ratings.TIMESTAMP_DOMAIN": [
+      {
+        "table": "ratings",
+        "line": 15,
+        "reason": "ratings.TIMESTAMP_DOMAIN",
+        "original": "15::2567::4::-1"
+      },
+      {
+        "table": "ratings",
+        "line": 124,
+        "reason": "ratings.TIMESTAMP_DOMAIN",
+        "original": "10::2617::4::4102444800"
+      },
+      {
+        "table": "ratings",
+        "line": 141,
+        "reason": "ratings.TIMESTAMP_DOMAIN",
+        "original": "22::1687::3::-1"
+      },
+      {
+        "table": "ratings",
+        "line": 177,
+        "reason": "ratings.TIMESTAMP_DOMAIN",
+        "original": "23::317::3::4102444800"
+      },
+      {
+        "table": "ratings",
+        "line": 189,
+        "reason": "ratings.TIMESTAMP_DOMAIN",
+        "original": "14::3578::4::-1"
+      }
+    ],
+    "ratings.MISSING_REQUIRED": [
+      {
+        "table": "ratings",
+        "line": 40,
+        "reason": "ratings.MISSING_REQUIRED",
+        "original": "17::::4::978160436"
+      },
+      {
+        "table": "ratings",
+        "line": 206,
+        "reason": "ratings.MISSING_REQUIRED",
+        "original": "6::912::4::"
+      },
+      {
+        "table": "ratings",
+        "line": 251,
+        "reason": "ratings.MISSING_REQUIRED",
+        "original": "22::3917::::978155186"
+      },
+      {
+        "table": "ratings",
+        "line": 287,
+        "reason": "ratings.MISSING_REQUIRED",
+        "original": "22::587::2"
+      },
+      {
+        "table": "ratings",
+        "line": 325,
+        "reason": "ratings.MISSING_REQUIRED",
+        "original": "::1959::3::978236612"
+      }
+    ]
+  },
+  "time_split": {
+    "t1": 975693789,
+    "t2": 977984495,
+    "t1_utc": "2000-12-01T18:03:09+00:00",
+    "t2_utc": "2000-12-28T06:21:35+00:00",
+    "counts": {
+      "train": 767867,
+      "validation": 95983,
+      "test": 95984
+    }
+  },
+  "versions": {
+    "source_sha256": {
+      "users.dat": "c0397b2eb6210f14a683c65d15d7d927aaffac0c08bcbefddb8cc2063a988279",
+      "movies.dat": "e256099e0a8f2d7cdc4b97ac94864c5f05795b929a97b045516ac86303931e18",
+      "ratings.dat": "1b3c4690b619d5f6bead9283d02ad12460da88bd3087ac2a93959bb37f4995d2"
+    },
+    "clean_sha256": {
+      "users.tsv": "1ace0e6a3e5154e4decbe381a36228a108efcccd5d57578a64a73f6b8ba0b1f6",
+      "movies.tsv": "f8d50fec12db52924596820c7f55100c30db2b4ff0f26af9c785efb0cc5467c4",
+      "ratings.tsv": "4f8c7de43319e4b0724a7cbdd3c906a12920dc648f3414966e3228b826933e1c"
+    }
+  },
+  "limitations": [
+    "准确性仅验证格式、合法域和内部合理性，不能证明用户自填属性或电影信息在现实世界中真实。",
+    "时效性衡量数据对 MovieLens 2000—2003 历史研究场景的适用性，不代表当前偏好。"
+  ],
+  "execution": {
+    "engine": "Hadoop Streaming on YARN",
+    "verified_hadoop": true,
+    "applications": [
+      "application_1790768647830_0002",
+      "application_1790768647830_0003",
+      "application_1790768647830_0004"
+    ],
+    "hdfs_root": "/movielens/tasks/29df4952-2332-48ad-8cee-e459531f824c"
+  }
+}

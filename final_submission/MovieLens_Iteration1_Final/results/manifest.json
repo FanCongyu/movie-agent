@@ -1,0 +1,19 @@
+{
+  "schema_version": "manifest-v1",
+  "data_version": "raw-46bfa0020d750da3",
+  "clean_version": "clean-d801478378aa4b26",
+  "rule_version": "clean-rules-v1.0.0",
+  "scoring_version": "scoring-v1.0.0",
+  "t1": 975693789,
+  "t2": 977984495,
+  "source_sha256": {
+    "users.dat": "c0397b2eb6210f14a683c65d15d7d927aaffac0c08bcbefddb8cc2063a988279",
+    "movies.dat": "e256099e0a8f2d7cdc4b97ac94864c5f05795b929a97b045516ac86303931e18",
+    "ratings.dat": "1b3c4690b619d5f6bead9283d02ad12460da88bd3087ac2a93959bb37f4995d2"
+  },
+  "clean_sha256": {
+    "users.tsv": "1ace0e6a3e5154e4decbe381a36228a108efcccd5d57578a64a73f6b8ba0b1f6",
+    "movies.tsv": "f8d50fec12db52924596820c7f55100c30db2b4ff0f26af9c785efb0cc5467c4",
+    "ratings.tsv": "4f8c7de43319e4b0724a7cbdd3c906a12920dc648f3414966e3228b826933e1c"
+  }
+}

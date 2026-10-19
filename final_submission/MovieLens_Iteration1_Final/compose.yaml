@@ -1,0 +1,57 @@
+services:
+  hadoop:
+    image: movielens-hadoop:3.5.0
+    build:
+      context: .
+      target: hadoop
+    hostname: hadoop
+    environment:
+      HADOOP_HOME: /opt/hadoop
+    volumes:
+      - hadoop-name:/data/hdfs/name
+      - hadoop-data:/data/hdfs/data
+      - yarn-local:/data/yarn
+    ports:
+      - "9870:9870"
+      - "8088:8088"
+      - "19888:19888"
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report >/dev/null 2>&1 && yarn node -list 2>/dev/null | grep -q RUNNING"]
+      interval: 10s
+      timeout: 8s
+      retries: 18
+      start_period: 35s
+    restart: unless-stopped
+
+  app:
+    image: movielens-governance:1.0.0
+    build:
+      context: .
+      target: app
+    depends_on:
+      hadoop:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HADOOP_MODE: ${HADOOP_MODE:-streaming}
+      DATA_DIR: /app/data/ml-1m
+      ARTIFACT_DIR: /app/artifacts
+      STATE_DB: /app/state/tasks.db
+      HADOOP_HOME: /opt/hadoop
+    volumes:
+      - ./ml-1m:/app/data/ml-1m:ro
+      - app-artifacts:/app/artifacts
+      - app-state:/app/state
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+volumes:
+  hadoop-name:
+  hadoop-data:
+  yarn-local:
+  app-artifacts:
+  app-state:
+
