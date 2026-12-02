@@ -18,3 +18,4 @@ backend/static/
 *.npz
 *.npy
 playwright-report/
+.worktrees/
