@@ -6,6 +6,7 @@ from collections import Counter, defaultdict
 import numpy as np
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
+from sklearn.cluster import AgglomerativeClustering, KMeans
 
 from .data import GraphError
 
@@ -124,6 +125,35 @@ def communities_label_propagation(graph, request):
         if not changed:
             return _community_rows(graph, labels, "label_propagation", iteration)
     return _community_rows(graph, labels, "label_propagation", 100)
+
+
+def _feature_matrix(graph):
+    matrix = graph.projection.toarray().astype(float)
+    norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+    return np.divide(matrix, norms, out=np.zeros_like(matrix), where=norms > 0)
+
+
+def _cluster_result(graph, labels, algorithm, request, seconds, params):
+    result = _community_rows(graph, np.asarray(labels), algorithm)
+    result["params"] = params
+    result["metrics"]["seconds"] = seconds
+    result["metrics"]["requested_communities"] = request.limit
+    result["results"] = sorted(result["results"], key=lambda row: (-row["movies"], row["community_id"]))[:request.limit]
+    return result
+
+
+def communities_kmeans(graph, request):
+    started = time.perf_counter(); features = _feature_matrix(graph)
+    clusters = max(2, min(request.limit, len(graph.movie_ids)))
+    labels = KMeans(n_clusters=clusters, random_state=42, n_init=10).fit_predict(features)
+    return _cluster_result(graph, labels, "kmeans", request, time.perf_counter() - started, {"clusters": clusters, "random_state": 42, "feature": "normalized movie projection"})
+
+
+def communities_hierarchical(graph, request):
+    started = time.perf_counter(); features = _feature_matrix(graph)
+    clusters = max(2, min(request.limit, len(graph.movie_ids)))
+    labels = AgglomerativeClustering(n_clusters=clusters, linkage="ward").fit_predict(features)
+    return _cluster_result(graph, labels, "hierarchical", request, time.perf_counter() - started, {"clusters": clusters, "linkage": "ward", "feature": "normalized movie projection"})
 
 
 def _transition(matrix):

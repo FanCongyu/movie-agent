@@ -13,7 +13,7 @@ from scipy import sparse
 from ..analysis.data import read_json
 from ..analysis.service import AnalysisService
 from ..pipeline import hash_file
-from .algorithms import (communities_label_propagation, communities_modularity,
+from .algorithms import (communities_hierarchical, communities_kmeans,
                          rank_pagerank, rank_personalized_pagerank,
                          recommend_content, recommend_item_cf)
 from .build import build_graph
@@ -23,7 +23,7 @@ from .storage import GraphStore
 
 GRAPH_TOOLS = {
     "recommend_content_genre": "content_genre", "recommend_item_item_cf": "item_item_cf",
-    "mine_communities_modularity": "modularity_greedy", "mine_communities_label_propagation": "label_propagation",
+    "mine_communities_kmeans": "kmeans", "mine_communities_hierarchical": "hierarchical",
     "rank_movies_pagerank": "pagerank", "rank_movies_personalized_pagerank": "personalized_pagerank",
 }
 
@@ -147,7 +147,9 @@ class GraphService:
         snapshot = self.snapshot(run_id); limit = max(3, min(int(limit), 80)); depth = max(1, min(int(depth), 2))
         all_nodes = {row["id"]: row for row in self._graph_rows(snapshot)}
         if node_id is None:
-            node_id = next(iter(all_nodes), None)
+            # A graph overview must start from a real, connected user rather than an arbitrary first record.
+            user_id = max(snapshot.seen, key=lambda uid: (len(snapshot.seen[uid]), -uid), default=None)
+            node_id = self._node_id("User", user_id) if user_id is not None else next(iter(all_nodes), None)
         if node_id not in all_nodes: raise GraphError("未找到指定图谱节点", "UNKNOWN_ENTITY")
         selected, frontier, edges = {node_id}, {node_id}, []
         for _ in range(depth):
@@ -164,8 +166,8 @@ class GraphService:
     def _call(self, snapshot, name, payload):
         if name == "content_genre": return recommend_content(snapshot, RecommendRequest(**payload))
         if name == "item_item_cf": return recommend_item_cf(snapshot, RecommendRequest(**payload))
-        if name == "modularity_greedy": return communities_modularity(snapshot, CommunityRequest(**payload))
-        if name == "label_propagation": return communities_label_propagation(snapshot, CommunityRequest(**payload))
+        if name == "kmeans": return communities_kmeans(snapshot, CommunityRequest(**payload))
+        if name == "hierarchical": return communities_hierarchical(snapshot, CommunityRequest(**payload))
         if name == "pagerank": return rank_pagerank(snapshot, LinkRequest(**payload))
         return rank_personalized_pagerank(snapshot, LinkRequest(**payload))
 
@@ -179,10 +181,19 @@ class GraphService:
 
     @staticmethod
     def kind(name):
-        return "recommendation" if name in ("content_genre", "item_item_cf") else "community" if name in ("modularity_greedy", "label_propagation") else "link_analysis"
+        return "recommendation" if name in ("content_genre", "item_item_cf") else "community" if name in ("kmeans", "hierarchical") else "link_analysis"
+
+    @staticmethod
+    def parse_question(question):
+        text = question.lower()
+        limit_match = re.search(r"(?:前|返回|推荐|社区数|数量)\s*(\d+)\s*(?:个|部|项|社区)?", text)
+        limit = max(1, min(int(limit_match.group(1)), 50)) if limit_match else 5
+        algorithm = "kmeans" if any(word in text for word in ("k-means", "kmeans", "k均值")) else "hierarchical" if any(word in text for word in ("层次", "hierarchical", "ward")) else None
+        kind = "community" if any(word in text for word in ("图挖掘", "社区", "社群", "community")) else "recommendation" if any(word in text for word in ("推荐", "recommend")) else "link_analysis" if any(word in text for word in ("排名", "重要", "pagerank", "链接", "link")) else None
+        return {"kind": kind, "limit": limit, "algorithm": algorithm}
 
     def ask(self, run_id, request: GraphAgentRequest):
-        question = request.question.lower(); algorithm = request.algorithm
+        question = request.question.lower(); parsed = self.parse_question(question); algorithm = request.algorithm or parsed["algorithm"]
         uid = request.user_id or self._number(question, r"(?:user|用户)\s*(?:id)?\s*(\d+)")
         mid = request.movie_id or self._number(question, r"(?:movie|电影)\s*(?:id)?\s*(\d+)")
         if algorithm is None:
@@ -191,12 +202,12 @@ class GraphService:
             if len(matches) == 1: algorithm = matches[0]
         if algorithm in ("content_genre", "item_item_cf") or any(word in question for word in ("推荐", "recommend")):
             if uid is None: return {"status": "NEEDS_INPUT", "answer": "recommendation needs a UserID", "tools_called": []}
-            names = [algorithm] if algorithm else ["content_genre", "item_item_cf"]; payload = {"user_id": uid, "limit": request.limit, "exclude_movie_ids": request.exclude_movie_ids}
-        elif algorithm in ("modularity_greedy", "label_propagation") or any(word in question for word in ("社区", "社群", "community")):
-            names = [algorithm] if algorithm else ["modularity_greedy", "label_propagation"]; payload = {"movie_id": mid, "limit": request.limit}
+            names = [algorithm] if algorithm else ["content_genre", "item_item_cf"]; payload = {"user_id": uid, "limit": parsed["limit"], "exclude_movie_ids": request.exclude_movie_ids}
+        elif algorithm in ("kmeans", "hierarchical") or parsed["kind"] == "community":
+            names = [algorithm] if algorithm else ["kmeans", "hierarchical"]; payload = {"movie_id": mid, "limit": parsed["limit"]}
         elif algorithm in ("pagerank", "personalized_pagerank") or any(word in question for word in ("排名", "重要", "pagerank", "链接", "link")):
-            names = [algorithm] if algorithm else ["pagerank", "personalized_pagerank"]; payload = {"movie_id": mid, "user_id": uid, "genre": request.genre, "limit": request.limit}
-        else: return {"status": "UNSUPPORTED_REQUEST", "answer": "supported tasks are recommendation, movie communities, and link ranking", "tools_called": []}
+            names = [algorithm] if algorithm else ["pagerank", "personalized_pagerank"]; payload = {"movie_id": mid, "user_id": uid, "genre": request.genre, "limit": parsed["limit"]}
+        else: return {"status": "UNSUPPORTED_REQUEST", "answer": "未识别任务类型，请说明推荐、图挖掘或链接分析", "tools_called": [], "results": []}
         snapshot = self.snapshot(run_id); results = [self._call(snapshot, name, {**payload, "algorithm": name}) for name in names]
         tools = [next(tool for tool, value in GRAPH_TOOLS.items() if value == row["algorithm"]) for row in results]
         metrics = [{"algorithm": row["algorithm"], "params": row["params"], "metrics": row["metrics"]} for row in results]

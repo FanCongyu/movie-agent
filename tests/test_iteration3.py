@@ -102,6 +102,14 @@ class GraphResultTests(unittest.TestCase):
             self.assertEqual(path[0]["node_id"], "user:7")
             self.assertEqual(path[-1]["node_id"], "movie:2")
 
+    def test_natural_language_parser_extracts_limit_and_graph_mining_alias(self):
+        from app.graph.service import GraphService
+
+        parsed = GraphService.parse_question("图挖掘，社区数8，使用 K-Means")
+        self.assertEqual(parsed["kind"], "community")
+        self.assertEqual(parsed["limit"], 8)
+        self.assertEqual(parsed["algorithm"], "kmeans")
+
 
 if __name__ == "__main__":
     unittest.main()

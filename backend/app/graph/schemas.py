@@ -8,7 +8,7 @@ class StrictModel(BaseModel):
 
 
 RecommendationAlgorithm = Literal["content_genre", "item_item_cf"]
-CommunityAlgorithm = Literal["modularity_greedy", "label_propagation"]
+CommunityAlgorithm = Literal["kmeans", "hierarchical"]
 LinkAlgorithm = Literal["pagerank", "personalized_pagerank"]
 GraphAlgorithm = RecommendationAlgorithm | CommunityAlgorithm | LinkAlgorithm
 
