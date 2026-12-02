@@ -18,7 +18,7 @@ def create_router(service):
     @router.get("/tools")
     def tools(): return [{"tool": tool, "algorithm": algorithm, "kind": service.kind(algorithm)} for tool, algorithm in GRAPH_TOOLS.items()]
     @router.post("/runs", status_code=202)
-    def create(request: GraphCreate): return service.create(request)
+    def create(request: GraphCreate): return invoke(service.create, request)
     @router.get("/runs")
     def runs(): return [service.public(row) for row in service.store.list()]
     @router.get("/runs/{run_id}")
