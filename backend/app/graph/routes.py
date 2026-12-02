@@ -11,6 +11,7 @@ def create_router(service):
     def invoke(fn, *args):
         try: return fn(*args)
         except GraphError as exc: raise HTTPException(422 if exc.status in ("INVALID_INPUT", "UNKNOWN_ENTITY", "INSUFFICIENT_HISTORY", "INSUFFICIENT_CANDIDATES", "NEEDS_INPUT") else 409 if exc.status in ("VERSION_MISMATCH", "NOT_COMPLETED") else 404 if exc.status == "NOT_FOUND" else 422, {"status": exc.status, "reason": str(exc)})
+        except Exception as exc: raise HTTPException(500, {"status": "EXECUTION_FAILED", "reason": f"图挖掘双算法执行失败：{exc}"}) from exc
     @router.get("/sources")
     def sources(): return service.sources()
     @router.get("/analysis-runs")

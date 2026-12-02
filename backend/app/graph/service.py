@@ -211,7 +211,7 @@ class GraphService:
         uid = request.user_id or self._number(question, r"(?:user|用户)\s*(?:id)?\s*(\d+)")
         mid = request.movie_id or self._number(question, r"(?:movie|电影)\s*(?:id)?\s*(\d+)")
         if algorithm is None:
-            aliases = {"content_genre": ("content", "内容", "genre"), "item_item_cf": ("item", "协同", "cf"), "modularity_greedy": ("modularity", "模块", "社区"), "label_propagation": ("label propagation", "标签传播"), "pagerank": ("pagerank", "page rank"), "personalized_pagerank": ("personalized", "个性化", "主题")}
+            aliases = {"content_genre": ("content", "内容", "genre"), "item_item_cf": ("item", "协同", "cf"), "kmeans": ("k-means", "kmeans", "k均值"), "hierarchical": ("hierarchical", "层次", "ward"), "pagerank": ("pagerank", "page rank"), "personalized_pagerank": ("personalized", "个性化", "主题")}
             matches = [name for name, words in aliases.items() if any(word in question for word in words)]
             if len(matches) == 1: algorithm = matches[0]
         if algorithm in ("content_genre", "item_item_cf") or any(word in question for word in ("推荐", "recommend")):
