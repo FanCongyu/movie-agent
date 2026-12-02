@@ -144,22 +144,36 @@ class GraphService:
         return {"node": node, "edges": self._edges_for(snapshot, node_id)[:50], "graph_version": snapshot.version, "cutoff": snapshot.report["versions"]["t1"]}
 
     def subgraph(self, run_id, node_id=None, depth=1, limit=40):
-        snapshot = self.snapshot(run_id); limit = max(3, min(int(limit), 80)); depth = max(1, min(int(depth), 2))
+        snapshot = self.snapshot(run_id); limit = max(12, min(int(limit), 80)); depth = max(1, min(int(depth), 2))
         all_nodes = {row["id"]: row for row in self._graph_rows(snapshot)}
         if node_id is None:
             # A graph overview must start from a real, connected user rather than an arbitrary first record.
             user_id = max(snapshot.seen, key=lambda uid: (len(snapshot.seen[uid]), -uid), default=None)
             node_id = self._node_id("User", user_id) if user_id is not None else next(iter(all_nodes), None)
         if node_id not in all_nodes: raise GraphError("未找到指定图谱节点", "UNKNOWN_ENTITY")
-        selected, frontier, edges = {node_id}, {node_id}, []
-        for _ in range(depth):
-            following = set()
-            for current in frontier:
-                for edge in self._edges_for(snapshot, current):
-                    other = edge["target"] if edge["source"] == current else edge["source"]
-                    if len(selected) < limit or other in selected:
-                        selected.add(other); following.add(other); edges.append(edge)
-            frontier = following
+        # Keep each entity lane represented.  A generic BFS creates a hub-and-spoke
+        # view because a high-degree user/movie consumes the node limit before genres
+        # and neighboring users are reached.
+        center_edges = self._edges_for(snapshot, node_id)
+        movie_ids = []
+        if node_id.startswith("user:"):
+            movie_ids = [edge["target"] for edge in sorted(center_edges, key=lambda edge: (-edge.get("rating", 0), -edge.get("timestamp", 0))) if edge["target"].startswith("movie:")][:18]
+        elif node_id.startswith("movie:"):
+            movie_ids = [node_id]
+        else:
+            movie_ids = [edge["source"] for edge in center_edges if edge["source"].startswith("movie:")][:18]
+        selected, edges = {node_id, *movie_ids}, []
+        for movie_id in movie_ids:
+            edges.extend([edge for edge in self._edges_for(snapshot, movie_id) if edge["source"] == movie_id or edge["target"] == movie_id])
+        selected.update(edge["target"] for edge in edges if edge["relation"] == "HAS_GENRE")
+        # Retain a bounded set of other real users who rated the selected movies.
+        related_users = []
+        for edge in edges:
+            if edge["relation"] == "RATED" and edge["source"] != node_id:
+                related_users.append(edge["source"])
+        selected.update(dict.fromkeys(related_users[:10]))
+        selected = set(list(selected)[:limit])
+        edges = [edge for edge in edges if edge["source"] in selected and edge["target"] in selected]
         unique = {(edge["source"], edge["target"], edge["relation"]): edge for edge in edges}
         return {"center_id": node_id, "graph_version": snapshot.version, "nodes": [all_nodes[key] for key in selected if key in all_nodes], "edges": list(unique.values())}
 

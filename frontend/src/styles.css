@@ -177,6 +177,7 @@ pre { margin: 0; min-width: 0; overflow: auto; white-space: pre-wrap; overflow-w
 .graph-canvas svg { display:block; width:100%; min-width:650px; max-height:700px; }
 .graph-node { cursor:pointer; } .graph-node:hover circle { stroke:#fff; stroke-width:3; }
 .graph-node text { fill:#c6d7e5; font-size:11px; pointer-events:none; }
+.lane-title { fill:#9eb5c9; font-size:14px; font-weight:700; }
 .rated-edge { stroke:#5a8093; stroke-width:1.6; } .genre-edge { stroke:#af8246; stroke-width:1.3; stroke-dasharray:4 4; }
 .edge-label { fill:#d0dfeb; font-size:10px; }
 .node-detail, .analysis-subcard { margin-top:14px; padding:14px; border:1px solid var(--line-soft); background:#081520; }
@@ -185,6 +186,12 @@ pre { margin: 0; min-width: 0; overflow: auto; white-space: pre-wrap; overflow-w
 .result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .path { display:inline; font-size:.68rem; color:#b9d7e7; } .path em { font-style:normal; color:var(--cyan); margin:0 4px; }
 .comparison { padding:10px; background:#091722; color:#b6cddd; font-size:.75rem; }
+section.data-card:has(.graph-canvas) { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:14px; align-items:start; }
+section.data-card:has(.graph-canvas) > .panel-title, section.data-card:has(.graph-canvas) > .search-form, section.data-card:has(.graph-canvas) > .search-results { grid-column:1 / -1; }
+section.data-card:has(.graph-canvas) .graph-canvas { margin-top:0; min-width:0; }
+section.data-card:has(.graph-canvas) .node-detail { margin-top:0; min-height:260px; position:sticky; top:94px; }
+section.data-card:has(.graph-canvas) .node-detail p { display:grid; grid-template-columns:80px 1fr; gap:8px; }
+section.data-card:has(.graph-canvas) .node-detail p::first-line { color:var(--muted); }
 footer { width: min(1480px, calc(100% - 48px)); margin: 0 auto; min-height: 65px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
 
 @media (max-width: 1100px) {
@@ -207,6 +214,7 @@ footer { width: min(1480px, calc(100% - 48px)); margin: 0 auto; min-height: 65px
   .score-grid { grid-template-columns: repeat(2,1fr); }
   .sample-list { grid-template-columns: 1fr; }
   .result-grid { grid-template-columns:1fr; }
+  section.data-card:has(.graph-canvas) { display:block; }
   footer { width: calc(100% - 24px); gap: 12px; }
 }
 @media (max-width: 480px) {
