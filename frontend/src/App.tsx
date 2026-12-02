@@ -1,5 +1,6 @@
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import AnalysisPanel from "./AnalysisPanel";
+import GraphPanel from "./GraphPanel";
 
 const DEFAULT_PROMPT = "请使用默认规则清洗 MovieLens 1M，评估清洗前后的 Accurate、Complete、Unique、Up-to-date、Consistent 五个维度，并说明处理了哪些问题、还有哪些问题无法解决。";
 const PHASES = ["VALIDATING", "PRE_EVALUATING", "CLEANING", "POST_EVALUATING", "REPORTING", "SUCCEEDED"];
@@ -137,8 +138,8 @@ export default function App() {
           <span className="mode-chip">{health?.llm === "configured" ? "大模型已连接" : "离线 Agent"}</span>
         </div>
       </header>
-      <nav className="workspace-tabs" aria-label="选择迭代工作区"><button className={workspace === "governance" ? "active" : ""} onClick={() => setWorkspace("governance")}>迭代一 · 数据治理</button><button className={workspace === "analysis" ? "active" : ""} onClick={() => setWorkspace("analysis")}>迭代二 · 分类、聚类与降维</button></nav>
-      {workspace === "analysis" ? <AnalysisPanel /> : <main>
+      <nav className="workspace-tabs" aria-label="选择迭代工作区"><button className={workspace === "governance" ? "active" : ""} onClick={() => setWorkspace("governance")}>迭代一 · 数据治理</button><button className={workspace === "analysis" ? "active" : ""} onClick={() => setWorkspace("analysis")}>迭代二 · 分类、聚类与降维</button><button className={workspace === "graph" ? "active" : ""} onClick={() => setWorkspace("graph")}>迭代三 · 知识图谱</button></nav>
+      {workspace === "analysis" ? <AnalysisPanel /> : workspace === "graph" ? <GraphPanel /> : <main>
         <section className="command-card">
           <div className="section-kicker">自然语言任务</div>
           <form onSubmit={submit}>
