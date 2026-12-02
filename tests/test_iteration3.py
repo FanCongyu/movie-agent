@@ -57,5 +57,51 @@ class GraphContractTests(unittest.TestCase):
         self.assertIn("status", response.json()["detail"])
 
 
+class GraphQueryTests(unittest.TestCase):
+    def test_snapshot_search_detail_and_subgraph_keep_real_rating_provenance(self):
+        from app.graph.service import GraphService, GraphSnapshot
+
+        snapshot = GraphSnapshot.__new__(GraphSnapshot)
+        snapshot.version = "graph-test"
+        snapshot.report = {"versions": {"t1": 100}}
+        snapshot.movies = {1: {"id": 1, "entity": "Movie", "title": "Toy Story", "genres": ["Animation"], "source": "iteration1", "cutoff": 100}}
+        snapshot.users = {7: {"id": 7, "entity": "User", "attributes": {"Age": 25}, "source": "iteration1", "cutoff": 100}}
+        snapshot.genre_rows = {"Animation": {"id": "Animation", "entity": "Genre", "source": "iteration1", "cutoff": 100}}
+        snapshot.rated_edges = [{"source": 7, "target": 1, "relation": "RATED", "rating": 5, "timestamp": 90, "provenance": "iteration1-train", "cutoff": 100}]
+        snapshot.genre_edges = [{"source": 1, "target": "Animation", "relation": "HAS_GENRE", "provenance": "iteration1", "cutoff": 100}]
+        service = GraphService.__new__(GraphService)
+        service.snapshot = lambda _: snapshot
+
+        found = service.search_nodes("run", "toy", 10)
+        self.assertEqual(found[0]["id"], "movie:1")
+        detail = service.node_detail("run", "movie:1")
+        self.assertEqual(detail["node"]["title"], "Toy Story")
+        self.assertEqual(detail["edges"][0]["rating"], 5)
+        self.assertEqual(detail["edges"][0]["provenance"], "iteration1-train")
+        graph = service.subgraph("run", "movie:1", 2, 20)
+        self.assertEqual({node["entity"] for node in graph["nodes"]}, {"User", "Movie", "Genre"})
+        self.assertEqual({edge["relation"] for edge in graph["edges"]}, {"RATED", "HAS_GENRE"})
+
+
+class GraphResultTests(unittest.TestCase):
+    def test_recommendations_include_verifiable_graph_paths(self):
+        from scipy import sparse
+        from app.graph.algorithms import recommend_content, recommend_item_cf
+        from app.graph.schemas import RecommendRequest
+
+        graph = type("Snapshot", (), {})()
+        graph.version = "graph-test"; graph.min_user_history = 1; graph.min_co_ratings = 1
+        graph.movie_ids = [1, 2, 3]; graph.index = {mid: i for i, mid in enumerate(graph.movie_ids)}
+        graph.movies = {1: {"title": "Seen", "genres": ["Drama"]}, 2: {"title": "Candidate", "genres": ["Drama"]}, 3: {"title": "Other", "genres": ["Comedy"]}}
+        graph.seen = {7: {1}}; graph.genres = ["Comedy", "Drama"]
+        graph.genre_matrix = __import__("numpy").array([[0., 1.], [0., 1.], [1., 0.]])
+        graph.projection = sparse.csr_matrix([[0., 3., 0.], [3., 0., 0.], [0., 0., 0.]])
+        request = RecommendRequest(user_id=7, limit=1)
+        for result in (recommend_content(graph, request), recommend_item_cf(graph, request)):
+            path = result["results"][0]["evidence_path"]
+            self.assertEqual(path[0]["node_id"], "user:7")
+            self.assertEqual(path[-1]["node_id"], "movie:2")
+
+
 if __name__ == "__main__":
     unittest.main()

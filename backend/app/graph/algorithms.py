@@ -14,7 +14,11 @@ def _top(scores, graph, limit, evidence):
     ranked = sorted(((float(score), index) for index, score in enumerate(scores) if np.isfinite(score) and score > 0), reverse=True)[:limit]
     if len(ranked) < limit:
         raise GraphError("not enough eligible graph candidates", "INSUFFICIENT_CANDIDATES")
-    return [{"rank": rank, "movie_id": graph.movie_ids[index], "title": graph.movies[graph.movie_ids[index]]["title"], "score": score, "evidence": evidence(index)} for rank, (score, index) in enumerate(ranked, 1)]
+    rows = []
+    for rank, (score, index) in enumerate(ranked, 1):
+        proof = evidence(index)
+        rows.append({"rank": rank, "movie_id": graph.movie_ids[index], "title": graph.movies[graph.movie_ids[index]]["title"], "score": score, "evidence": proof, "evidence_path": proof.get("evidence_path", [])})
+    return rows
 
 
 def _eligible(graph, user_id, request):
@@ -38,7 +42,9 @@ def recommend_content(graph, request):
             scores[graph.index[mid]] = -np.inf
     def evidence(index):
         overlap = [genre for genre, weight in zip(graph.genres, graph.genre_matrix[index] * profile) if weight > 0]
-        return {"kind": "genre_profile", "shared_genres": overlap[:6], "source_movies": sorted(graph.seen[request.user_id])[:20]}
+        source = next((mid for mid in sorted(graph.seen[request.user_id]) if any(genre in graph.movies[mid]["genres"] for genre in overlap)), sorted(graph.seen[request.user_id])[0])
+        candidate = graph.movie_ids[index]; genre = overlap[0] if overlap else None
+        return {"kind": "genre_profile", "shared_genres": overlap[:6], "source_movies": sorted(graph.seen[request.user_id])[:20], "evidence_path": [{"node_id": f"user:{request.user_id}", "label": f"用户 {request.user_id}"}, {"node_id": f"movie:{source}", "label": graph.movies[source]["title"], "relation": "RATED"}, {"node_id": f"genre:{genre}", "label": genre, "relation": "HAS_GENRE"}, {"node_id": f"movie:{candidate}", "label": graph.movies[candidate]["title"], "relation": "HAS_GENRE"}]}
     return {"algorithm": "content_genre", "graph_version": graph.version, "params": {"normalization": "user mean genre vector"}, "metrics": {"candidate_count": int(np.sum(np.isfinite(scores))), "seconds": time.perf_counter() - started}, "results": _top(scores, graph, request.limit, evidence)}
 
 
@@ -53,7 +59,8 @@ def recommend_item_cf(graph, request):
     def evidence(index):
         column = graph.projection[indices, index].toarray().ravel()
         related = sorted(((weight, graph.movie_ids[src]) for weight, src in zip(column, indices) if weight > 0), reverse=True)[:5]
-        return {"kind": "co_rated_movies", "neighbors": [{"movie_id": mid, "weight": float(weight)} for weight, mid in related]}
+        candidate = graph.movie_ids[index]; source = related[0][1] if related else sorted(graph.seen[request.user_id])[0]
+        return {"kind": "co_rated_movies", "neighbors": [{"movie_id": mid, "weight": float(weight)} for weight, mid in related], "evidence_path": [{"node_id": f"user:{request.user_id}", "label": f"用户 {request.user_id}"}, {"node_id": f"movie:{source}", "label": graph.movies[source]["title"], "relation": "RATED"}, {"node_id": f"movie:{candidate}", "label": graph.movies[candidate]["title"], "relation": "共评分相似"}]}
     return {"algorithm": "item_item_cf", "graph_version": graph.version, "params": {"projection": "positive co-rated movies", "min_co_ratings": graph.min_co_ratings}, "metrics": {"candidate_count": int(np.sum(np.isfinite(scores))), "seconds": time.perf_counter() - started}, "results": _top(scores, graph, request.limit, evidence)}
 
 

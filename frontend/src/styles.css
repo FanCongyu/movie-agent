@@ -168,6 +168,23 @@ pre { margin: 0; min-width: 0; overflow: auto; white-space: pre-wrap; overflow-w
 .limitations strong { color: #d9e5ef; }
 .limitations p { margin: 4px 0; }
 .muted { color: var(--muted); font-size: .8rem; }
+.build-form, .search-form { display:flex; gap:12px; align-items:end; flex-wrap:wrap; margin-top:18px; }
+.build-form label { display:grid; gap:6px; color:var(--muted); font-size:.78rem; }
+.search-form input { flex:1; min-width:240px; }
+.search-form button, .search-results button { border:1px solid var(--line); background:#0c1c29; color:var(--text); padding:8px 12px; cursor:pointer; }
+.search-results { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.graph-canvas { border:1px solid var(--line-soft); background:#07131d; overflow:auto; margin-top:12px; }
+.graph-canvas svg { display:block; width:100%; min-width:650px; max-height:700px; }
+.graph-node { cursor:pointer; } .graph-node:hover circle { stroke:#fff; stroke-width:3; }
+.graph-node text { fill:#c6d7e5; font-size:11px; pointer-events:none; }
+.rated-edge { stroke:#5a8093; stroke-width:1.6; } .genre-edge { stroke:#af8246; stroke-width:1.3; stroke-dasharray:4 4; }
+.edge-label { fill:#d0dfeb; font-size:10px; }
+.node-detail, .analysis-subcard { margin-top:14px; padding:14px; border:1px solid var(--line-soft); background:#081520; }
+.node-detail h3, .analysis-subcard h3 { margin:0; font-size:.9rem; }
+.node-detail p { font-size:.75rem; overflow-wrap:anywhere; color:#b4c7d7; }
+.result-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.path { display:inline; font-size:.68rem; color:#b9d7e7; } .path em { font-style:normal; color:var(--cyan); margin:0 4px; }
+.comparison { padding:10px; background:#091722; color:#b6cddd; font-size:.75rem; }
 footer { width: min(1480px, calc(100% - 48px)); margin: 0 auto; min-height: 65px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: var(--muted); font-size: .72rem; }
 
 @media (max-width: 1100px) {
@@ -189,6 +206,7 @@ footer { width: min(1480px, calc(100% - 48px)); margin: 0 auto; min-height: 65px
   .phase-row { grid-template-columns: repeat(3,1fr); row-gap: 10px; }
   .score-grid { grid-template-columns: repeat(2,1fr); }
   .sample-list { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns:1fr; }
   footer { width: calc(100% - 24px); gap: 12px; }
 }
 @media (max-width: 480px) {

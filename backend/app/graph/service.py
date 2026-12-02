@@ -35,9 +35,13 @@ class GraphSnapshot:
         self.min_co_ratings = report["config"]["min_co_ratings"]
         movie_rows = read_jsonl(verified_graph_file(directory, "movies.jsonl"))
         self.movies = {row["id"]: row for row in movie_rows}; self.movie_ids = [row["id"] for row in movie_rows]
+        self.users = {row["id"]: row for row in read_jsonl(verified_graph_file(directory, "users.jsonl"))}
+        self.genre_rows = {row["id"]: row for row in read_jsonl(verified_graph_file(directory, "genres.jsonl"))}
         self.index = {mid: i for i, mid in enumerate(self.movie_ids)}
         self.projection = sparse.load_npz(verified_graph_file(directory, "movie_projection.npz")).tocsr()
         rated = read_jsonl(verified_graph_file(directory, "edges-rated.jsonl"))
+        self.rated_edges = rated
+        self.genre_edges = read_jsonl(verified_graph_file(directory, "edges-has-genre.jsonl"))
         self.seen: dict[int, set[int]] = {}
         for edge in rated:
             self.seen.setdefault(edge["source"], set()).add(edge["target"])
@@ -100,6 +104,63 @@ class GraphService:
     def snapshot(self, run_id):
         directory = self.directory(run_id); return GraphSnapshot(directory, self.report(run_id))
 
+    @staticmethod
+    def _node_id(entity, value):
+        return f"{entity.lower()}:{value}"
+
+    @staticmethod
+    def _public_node(row):
+        entity = row["entity"]
+        return {**row, "id": GraphService._node_id(entity, row["id"]), "entity": entity, "label": row.get("title", str(row["id"]))}
+
+    def _graph_rows(self, snapshot):
+        return [self._public_node(row) for row in snapshot.users.values()] + [self._public_node(row) for row in snapshot.movies.values()] + [self._public_node(row) for row in snapshot.genre_rows.values()]
+
+    def search_nodes(self, run_id, query, limit=20):
+        query = query.strip().lower()
+        if not query:
+            return self._graph_rows(self.snapshot(run_id))[:max(1, min(limit, 50))]
+        rows = []
+        for row in self._graph_rows(self.snapshot(run_id)):
+            values = (str(row["id"]), str(row.get("title", "")), str(row.get("label", "")))
+            if any(query in value.lower() for value in values):
+                rows.append(row)
+        return rows[:max(1, min(limit, 50))]
+
+    def _edges_for(self, snapshot, node_id):
+        output = []
+        for edge in snapshot.rated_edges:
+            public = {**edge, "source": self._node_id("User", edge["source"]), "target": self._node_id("Movie", edge["target"])}
+            if node_id in (public["source"], public["target"]): output.append(public)
+        for edge in snapshot.genre_edges:
+            public = {**edge, "source": self._node_id("Movie", edge["source"]), "target": self._node_id("Genre", edge["target"])}
+            if node_id in (public["source"], public["target"]): output.append(public)
+        return output
+
+    def node_detail(self, run_id, node_id):
+        snapshot = self.snapshot(run_id)
+        node = next((row for row in self._graph_rows(snapshot) if row["id"] == node_id), None)
+        if node is None: raise GraphError("未找到指定图谱节点", "UNKNOWN_ENTITY")
+        return {"node": node, "edges": self._edges_for(snapshot, node_id)[:50], "graph_version": snapshot.version, "cutoff": snapshot.report["versions"]["t1"]}
+
+    def subgraph(self, run_id, node_id=None, depth=1, limit=40):
+        snapshot = self.snapshot(run_id); limit = max(3, min(int(limit), 80)); depth = max(1, min(int(depth), 2))
+        all_nodes = {row["id"]: row for row in self._graph_rows(snapshot)}
+        if node_id is None:
+            node_id = next(iter(all_nodes), None)
+        if node_id not in all_nodes: raise GraphError("未找到指定图谱节点", "UNKNOWN_ENTITY")
+        selected, frontier, edges = {node_id}, {node_id}, []
+        for _ in range(depth):
+            following = set()
+            for current in frontier:
+                for edge in self._edges_for(snapshot, current):
+                    other = edge["target"] if edge["source"] == current else edge["source"]
+                    if len(selected) < limit or other in selected:
+                        selected.add(other); following.add(other); edges.append(edge)
+            frontier = following
+        unique = {(edge["source"], edge["target"], edge["relation"]): edge for edge in edges}
+        return {"center_id": node_id, "graph_version": snapshot.version, "nodes": [all_nodes[key] for key in selected if key in all_nodes], "edges": list(unique.values())}
+
     def _call(self, snapshot, name, payload):
         if name == "content_genre": return recommend_content(snapshot, RecommendRequest(**payload))
         if name == "item_item_cf": return recommend_item_cf(snapshot, RecommendRequest(**payload))
@@ -113,8 +174,8 @@ class GraphService:
         if name is None: raise GraphError("graph tool is not registered", "NOT_FOUND")
         if payload.get("algorithm") not in (None, name): raise GraphError("algorithm does not match requested tool", "INVALID_INPUT")
         started = time.perf_counter(); result = self._call(self.snapshot(run_id), name, {**payload, "algorithm": name})
-        self.store.log_call(run_id, {"tool": tool, "input": payload, "seconds": time.perf_counter() - started, "graph_version": result["graph_version"]})
-        return {"status": "AVAILABLE", "kind": self.kind(name), "results": [result], "tools_called": [tool]}
+        self.store.log_call(run_id, {"status": "SUCCEEDED", "status_label": "已完成", "tool": tool, "input": payload, "seconds": time.perf_counter() - started, "graph_version": result["graph_version"]})
+        return {"status": "AVAILABLE", "status_label": "可用", "kind": self.kind(name), "results": [result], "tools_called": [tool]}
 
     @staticmethod
     def kind(name):
@@ -138,8 +199,18 @@ class GraphService:
         else: return {"status": "UNSUPPORTED_REQUEST", "answer": "supported tasks are recommendation, movie communities, and link ranking", "tools_called": []}
         snapshot = self.snapshot(run_id); results = [self._call(snapshot, name, {**payload, "algorithm": name}) for name in names]
         tools = [next(tool for tool, value in GRAPH_TOOLS.items() if value == row["algorithm"]) for row in results]
-        self.store.log_call(run_id, {"tools": tools, "input": request.model_dump(), "graph_version": snapshot.version})
-        return {"status": "AVAILABLE", "kind": self.kind(names[0]), "answer": "results are computed from the registered training-period graph", "results": results, "tools_called": tools}
+        metrics = [{"algorithm": row["algorithm"], "params": row["params"], "metrics": row["metrics"]} for row in results]
+        identifiers = [{item.get("movie_id", item.get("community_id", index)) for index, item in enumerate(row["results"])} for row in results]
+        overlap = len(set.intersection(*identifiers)) / max(1, len(set.union(*identifiers))) if len(identifiers) == 2 else 1.0
+        answer = {"status": "AVAILABLE", "status_label": "可用", "kind": self.kind(names[0]), "answer": "结果基于已登记训练期图谱计算", "results": results, "tools_called": tools, "comparison": {"algorithms": metrics, "overlap_ratio": overlap}}
+        (self.directory(run_id) / "latest-result.json").write_text(json.dumps(answer, ensure_ascii=False, indent=2), encoding="utf-8")
+        self.store.log_call(run_id, {"status": "SUCCEEDED", "status_label": "已完成", "tools": tools, "input": request.model_dump(), "graph_version": snapshot.version, "summary": {"kind": answer["kind"], "result_count": sum(len(row["results"]) for row in results)}})
+        return answer
+
+    def latest_result(self, run_id):
+        path = self.directory(run_id) / "latest-result.json"
+        if not path.is_file(): raise GraphError("尚无可下载的任务结果", "NOT_FOUND")
+        return read_json(path)
 
     @staticmethod
     def _number(text, pattern):
