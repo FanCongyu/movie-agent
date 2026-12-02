@@ -7,6 +7,8 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 from sklearn.cluster import AgglomerativeClustering, KMeans
+from sklearn.decomposition import TruncatedSVD
+from sklearn.preprocessing import normalize
 
 from .data import GraphError
 
@@ -128,9 +130,11 @@ def communities_label_propagation(graph, request):
 
 
 def _feature_matrix(graph):
-    matrix = graph.projection.toarray().astype(float)
-    norms = np.linalg.norm(matrix, axis=1, keepdims=True)
-    return np.divide(matrix, norms, out=np.zeros_like(matrix), where=norms > 0)
+    # Do not densify the full movie-by-movie graph: it makes natural-language
+    # graph-mining requests appear unresponsive on the MovieLens projection.
+    matrix = normalize(graph.projection, norm="l2", axis=1)
+    dimensions = max(2, min(32, matrix.shape[0] - 1, matrix.shape[1] - 1))
+    return TruncatedSVD(n_components=dimensions, random_state=42).fit_transform(matrix)
 
 
 def _cluster_result(graph, labels, algorithm, request, seconds, params):
